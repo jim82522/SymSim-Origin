@@ -1,0 +1,357 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\graphicspath{ {./images/} }
+
+\begin{document}
+\section*{Chapter 3}
+\section*{Model Derivations}
+This chapter begins with a description of the linear potential flow based hydrodynamic forces used to characterize the surrounding fluid. Then the full derivations for the baseline semisubmersible model, the platform with TMDs model, and the platform with optimal TIDs model are presented.
+
+\subsection*{3.1 Hydrodynamics Formulation}
+For this study, all wave related forces are calculated using linear hydrodynamic coefficients obtained from ANSYS AQWA. AQWA is a frequency-domain potential flow Boundary Element Method (BEM) solver, where BEM solutions are determined by solving the Laplace equation for the velocity potential. The primary assumptions of this method are that the flow is inviscid, incompressible, and irrotational. A more detailed look into the theory behind BEM solvers can be found in the WAMIT user manual [36].
+
+The hydrodynamic forces used in this study include $F_{r a d}(t)$, the force and torque resulting from wave radiation, $F_{B}(t)$, the buoyancy force and torque, and $F_{e x c}(t)$, the force and torque caused by incident and diffracted waves. These forces are all functions of the frequency dependent hydrodynamic coefficients acquired from AQWA, highlighted in Table 3.1. Equations 3.1-3.2 show the expressions for $F_{\text {rad }}(t)$ and $F_{B}(t)$.
+
+
+\begin{gather*}
+F_{r a d}(t)=\left[\begin{array}{ccc}
+A_{11} & A_{13} & A_{15} \\
+A_{31} & A_{33} & A_{35} \\
+A_{51} & A_{53} & A_{55}
+\end{array}\right] *\left\{\begin{array}{l}
+\ddot{x}_{1} \\
+\ddot{x}_{3} \\
+\ddot{x}_{5}
+\end{array}\right\}+\left[\begin{array}{ccc}
+C_{11} & C_{13} & C_{15} \\
+C_{31} & C_{33} & C_{35} \\
+C_{51} & C_{53} & C_{55}
+\end{array}\right] *\left\{\begin{array}{l}
+\dot{x}_{1} \\
+\dot{x}_{3} \\
+\dot{x}_{5}
+\end{array}\right\}  \tag{3.1}\\
+F_{B}(t)=\left[\begin{array}{lll}
+K_{11} & K_{13} & K_{15} \\
+K_{31} & K_{33} & K_{35} \\
+K_{51} & K_{53} & K_{55}
+\end{array}\right] *\left\{\begin{array}{l}
+x_{1} \\
+x_{3} \\
+x_{5}
+\end{array}\right\} \tag{3.2}
+\end{gather*}
+
+
+The diagonal terms of the added mass, radiation damping and hydrostatic stiffness matrices are the primary hydrodynamic coefficients, i.e. how motion in that degree of freedom affects the forces in that degree of freedom. While the off diagonal terms create a coupling between the different degrees of freedom, i.e. how motion in one degrees of freedom affects the forces in another degree of freedom. The subscripts 1,3 , and 5 , refer to surge, heave and pitch respectively. Also, as indicated in Table 3.1 all hydrodynamic coefficients are function of wave frequency. Therefore, prior to running a simulation, the desired wave frequency must be specified, so that the corresponding hydrodynamic coefficients can be selected. The expression for the regular wave excitation is shown in Equation 3.3.
+
+\[
+F_{e x c, r e g}(t)=\frac{H}{2} *\left[\begin{array}{l}
+F_{e x c, r e, 1} \cos (\omega t)-F_{e x c, i m, 1} \sin (\omega t)  \tag{3.3}\\
+F_{e x c, r e, 3} \cos (\omega t)-F_{e x c, i m, 3} \sin (\omega t) \\
+F_{e x c, r e, 5} \cos (\omega t)-F_{e x c, i m, 5} \sin (\omega t)
+\end{array}\right]
+\]
+
+Where $F_{e x c, r e, i}$ and $F_{e x c, i m, i}$ are the real and imaginary terms of the excitation force coefficient returned by AQWA. Once again, a wave frequency would need to be specified in order to select the correct coefficients. This study also looks to apply irregular wave excitation to the system using a Bretschneider spectrum. The equation for this irregular wave excitation
+
+Table 3.1: Hydrodynamic coefficients returned from the BEM solver AQWA, where $\omega$ is the wave frequency
+
+\begin{center}
+\begin{tabular}{ll}
+Term & Description \\
+\hline
+$A_{i, j}(\omega)$ & \begin{tabular}{l}
+Added mass for the 'i' degree of freedom, as influenced by the 'j' \\
+degree of freedom \\
+\end{tabular} \\
+$C_{i, j}(\omega)$ & \begin{tabular}{l}
+Radiation damping for the 'i' degree of freedom, as influenced by \\
+the 'j' degree of freedom \\
+\end{tabular} \\
+$K_{i, j}(\omega)$ & \begin{tabular}{l}
+Hydrostatic stiffness for the 'i' degree of freedom, as influenced \\
+by the 'j' degree of freedom \\
+\end{tabular} \\
+$F_{e x c, i}(\omega)$ & \begin{tabular}{l}
+Sum of the Froude-Krylov and diffraction coefficients for the \\
+'i' degree of freedom. Contains real and imaginary terms i.e. \\
+$F_{e x c, i}(\omega)=F_{e x c, r e, i}(\omega)+i F_{e x c, i m, i}(\omega)$ \\
+\end{tabular} \\
+\end{tabular}
+\end{center}
+
+is shown in Equation 3.4,
+
+\[
+F_{e x c, i r r e g}(t)=\sum_{j=1}^{N} \sqrt{2 S\left(\omega_{j}\right) d \omega}\left[\begin{array}{l}
+F_{e x c, r e, 1} \cos \left(\omega_{j} t+\phi\right)-F_{e x c, i m, 1} \sin \left(\omega_{j} t+\phi\right)  \tag{3.4}\\
+F_{e x c, r e, 3} \cos \left(\omega_{j} t+\phi\right)-F_{\text {exc }, i m, 3} \sin \left(\omega_{j} t+\phi\right) \\
+F_{e x c, r e, 5} \cos \left(\omega_{j} t+\phi\right)-F_{e x c, i m, 5} \sin \left(\omega_{j} t+\phi\right)
+\end{array}\right]
+\]
+
+where $\phi$ is a vector of random phase angles the same length as the time vector $t, \omega_{j}$ is the jth term in the wave spectrum used to define the irregular sea state, $d \omega$ is the step size used for the wave spectrum, and $S\left(\omega_{j}\right)$ is the Bretschneider spectrum value for the frequency value $\omega_{j}$. The Bretschneider spectrum is defined by Equation 3.5,
+
+
+\begin{equation*}
+S(\omega)=\frac{5}{16} * \frac{\omega_{s i g}^{4}}{\omega^{5}} * h_{s i g} * \exp \left(-1.25 * \frac{\omega_{s i g}^{4}}{\omega^{4}}\right) \tag{3.5}
+\end{equation*}
+
+
+where $\omega_{\text {sig }}$ is the significant wave frequency, $h_{\text {sig }}$ is the significant wave height, and $\omega$ is the vector of frequencies used to define the spectrum.
+
+Free decay tests will only involve the buoyancy and radiation forces, while any regular and irregular wave studies also include the wave excitation force from Equation 3.3 and 3.4, respectively. For the free decay and irregular wave cases, the hydrodynamic coefficients are still determined using a single significant wave frequency common in areas where the system will be deployed. This simplification will be discussed in more detail in a later section. For more information on linear wave theory, and the hydrodynamic formulation used in this study, the WEC-Sim theory manual is a good resource [37].
+
+\subsection*{3.3 Tuned Mass Damper Model}
+A diagram of the 6 DOF TMD model can be seen in Figure 3.2. This diagram includes labels for all relevant global vectors, body fixed vectors, variable vectors, and system properties. Descriptions of all system properties can be found in Table 3.2, while the 6 degrees of freedom are outlined in Table 3.3.
+
+Table 3.2: New system properties relevant to the TMD model
+
+\begin{center}
+\begin{tabular}{ll}
+Term & Description \\
+\hline
+$m_{2}, m_{3}, m_{4}$ & \begin{tabular}{l}
+Tuned mass within column A, B, and C respectively \\
+$J_{2}, J_{3}, J_{4}$ \\
+$k_{2}, k_{3}, k_{4}$ \\
+\end{tabular} \\
+\begin{tabular}{l}
+Inertia of the tuned mass within column A, B, and C respectively \\
+$c_{2}, c_{3}, c_{4}$ \\
+\end{tabular}\begin{tabular}{l}
+Stiffness connecting the tuned mass to the top of column A, B, \\
+and C respectively \\
+\end{tabular} &  \\
+$L_{x}$ & \begin{tabular}{l}
+Damping connecting the tuned mass to the top of column A, B, \\
+and C respectively \\
+\end{tabular} \\
+$L_{z}$ & \begin{tabular}{l}
+'x' distance between the CG of the platform and the top of \\
+columns A and C \\
+\end{tabular} \\
+'z' distance between the CG of the platform and the top of &  \\
+columns A and C &  \\
+\end{tabular}
+\end{center}
+
+The equations of motion for this multi-body 6 DOF system are determined using the energy method or as it is also called, the Lagrangian method [38]. This method makes use of the Euler-Lagrange equation, Equation 3.8.
+
+
+\begin{equation*}
+\frac{d}{d t} \frac{\partial L}{\partial \dot{q}_{i}}-\frac{\partial L}{\partial q_{i}}+\frac{\partial R}{\partial \dot{q}_{i}}=0 \tag{3.8}
+\end{equation*}
+
+
+Where,\\
+\includegraphics[max width=\textwidth, center]{2025_01_01_4bd0198bd64acbc3e3f3g-06}
+
+Figure 3.2: Diagram of the semisubmersible platform with TMDs
+
+
+\begin{equation*}
+L=T-U \tag{3.9}
+\end{equation*}
+
+
+is an expression termed the Lagrangian. And T, U, and R are the system's kinetic energy, potential energy, and Rayleigh dissipation function respectively. While $q_{i}$ and $\dot{q}_{i}$ represent the 'ith' degree of freedom and its corresponding velocity. The Euler-Lagrange equation is carried out an 'i' number of times, resulting in an equation of motion for each degree of freedom. Prior to using the Euler-Lagrange equation one must first develop the expressions for T ,
+
+Table 3.3: DOF for the TMD model
+
+\begin{center}
+\begin{tabular}{ll}
+Term & Description \\
+\hline
+$x_{1}(t)$ & Surge motion of the platform \\
+$z_{1}(t)$ & Heave motion of the platform \\
+$\theta_{1}(t)$ & \begin{tabular}{l}
+Pitch motion of the platform \\
+$L_{2}(t)$ \\
+\end{tabular} \\
+$L_{3}(t)$ & \begin{tabular}{l}
+Scalar distance between the tuned mass in column A and the top \\
+of column A \\
+\end{tabular} \\
+$L_{4}(t)$ & \begin{tabular}{l}
+Scalar distance between the tuned mass in column B and the top \\
+of column B \\
+\end{tabular} \\
+\begin{tabular}{l}
+Scalar distance between the tuned mass in column C and the top \\
+of column C \\
+\end{tabular} &  \\
+\end{tabular}
+\end{center}
+
+U , and R . These expressions will inherently be functions of the DOFs, making the eventual partial derivatives of Euler-Lagrange equation possible. For this model, the standard $[x, z]$ coordinate of the tuned masses is ignored, instead relative distances between the tuned masses and the columns are defined, see Table 3.3. Therefore, prior to writing an expression for the kinetic energy, the positions and velocities of the masses must first be written in terms of these new relative distances. This is accomplished using body fixed vectors that move and rotate with the platform, as well as variable vectors that not only move and rotate with the platform, but also track the location of the mass in their respective column. These variable vectors are functions of the relative distances, $L_{2}(t), L_{3}(t)$, and $L_{4}(t)$, introduced earlier. Both the body fixed and variable vectors are defined on Figure 3.2. Expressions for the body fixed vectors are shown in equations 3.10-3.12
+
+\[
+\vec{r}_{A 1}=\left[\begin{array}{c}
+-L_{x}  \tag{3.12}\\
+L_{z}
+\end{array}\right] \quad(3.10) \quad \vec{r}_{B 1}=\left[\begin{array}{c}
+2 L_{x} \\
+L_{z}
+\end{array}\right] \quad(3.11) \quad \vec{r}_{C 1}=\left[\begin{array}{c}
+-L_{x} \\
+L_{z}
+\end{array}\right]
+\]
+
+The notation for these vectors indicates the two points they are connecting, for example $\vec{r}_{A 1}$ defines a vector connecting the CG of body 1 (the platform) to the top of column A. The two lengths used to form these body fixed vectors are defined in Table 3.2. Also, consider that because these are 2-D planar models, i.e. only tracking motion and rotation occurring within the xz-plane, the body fixed vectors defining the location of the top of column A and C are identical. Expressions for the variable vectors are shown in equations 3.13-3.15.
+
+$$
+\vec{r}_{2 A}=L_{2}(t) \hat{u} \quad(3.13) \quad \vec{r}_{3 B}=L_{3}(t) \hat{u} \quad(3.14) \quad \vec{r}_{4 C}=L_{4}(t) \hat{u}
+$$
+
+Where $\hat{u}$ is a unit vector defining the current orientation of the tuned mass with respect to the platform, for this study $\hat{u}$ is defined as:
+
+\[
+\hat{u}=\left[\begin{array}{c}
+0  \tag{3.16}\\
+-1
+\end{array}\right]
+\]
+
+indicating that the mass is directly below the top of the column. This serves as the initial position of the masses and is rotated over time as the platform pitches. The rotations of the body fixed and variable vectors are carried out using a 2-D rotation matrix defined by Equation 3.17.
+
+\[
+R=\left[\begin{array}{cc}
+\cos \left(\theta_{1}(t)\right) & -\sin \left(\theta_{1}(t)\right)  \tag{3.17}\\
+\sin \left(\theta_{1}(t)\right) & \cos \left(\theta_{1}(t)\right)
+\end{array}\right]
+\]
+
+Combining the concepts of global vectors, body fixed vectors, variable vectors, and rotation matrices, it is now possible to define the global position of the masses as a function of the relative distances introduced earlier. The positions of the masses over time are defined by equations 3.18-3.20.
+
+
+\begin{align*}
+& \vec{r}_{2}=\left[\begin{array}{l}
+x_{2} \\
+z_{2}
+\end{array}\right]=\vec{r}_{1}+R * \vec{r}_{A 1}+R * \vec{r}_{2 A}=\left[\begin{array}{l}
+x_{1}-L_{x} \cos \left(\theta_{1}\right)-L_{z} \sin \left(\theta_{1}\right)+L_{2} \sin \left(\theta_{1}\right) \\
+z_{1}-L_{x} \sin \left(\theta_{1}\right)+L_{z} \cos \left(\theta_{1}\right)-L_{2} \cos \left(\theta_{1}\right)
+\end{array}\right]  \tag{3.18}\\
+& \vec{r}_{2}=\left[\begin{array}{l}
+x_{2} \\
+z_{2}
+\end{array}\right]=\vec{r}_{3}+R * \vec{r}_{B 1}+R * \vec{r}_{3 B}=\left[\begin{array}{l}
+x_{1}+2 L_{x} \cos \left(\theta_{1}\right)-L_{z} \sin \left(\theta_{1}\right)+L_{3} \sin \left(\theta_{1}\right) \\
+z_{1}+2 L_{x} \sin \left(\theta_{1}\right)+L_{z} \cos \left(\theta_{1}\right)-L_{3} \cos \left(\theta_{1}\right)
+\end{array}\right]  \tag{3.19}\\
+& \vec{r}_{4}=\left[\begin{array}{l}
+x_{4} \\
+z_{4}
+\end{array}\right]=\vec{r}_{1}+R * \vec{r}_{C 1}+R * \vec{r}_{4 C}=\left[\begin{array}{l}
+x_{1}-L_{x} \cos \left(\theta_{1}\right)-L_{z} \sin \left(\theta_{1}\right)+L_{4} \sin \left(\theta_{1}\right) \\
+z_{1}-L_{x} \sin \left(\theta_{1}\right)+L_{z} \cos \left(\theta_{1}\right)-L_{4} \cos \left(\theta_{1}\right)
+\end{array}\right] \tag{3.20}
+\end{align*}
+
+
+The velocities of the masses over time, are found by simply taking the time derivative of equations 3.18-3.20. These velocities are defined by equations 3.21-3.23.
+
+
+\begin{gather*}
+\vec{v}_{2}=\left[\begin{array}{c}
+\dot{x}_{2} \\
+\dot{z}_{2}
+\end{array}\right]=\left[\begin{array}{l}
+\dot{x}_{1}+L_{x} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \cos \left(\theta_{1}\right) \dot{\theta}_{1}+\dot{L}_{2} \sin \left(\theta_{1}\right)+L_{2} \cos \left(\theta_{1}\right) \dot{\theta}_{1} \\
+\dot{z}_{1}-L_{x} \cos \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-\dot{L}_{2} \cos \left(\theta_{1}\right)+L_{2} \sin \left(\theta_{1}\right) \dot{\theta}_{1}
+\end{array}\right]  \tag{3.21}\\
+\vec{v}_{3}=\left[\begin{array}{c}
+\dot{x}_{3} \\
+\dot{z}_{3}
+\end{array}\right]=\left[\begin{array}{l}
+\dot{x}_{1}-2 L_{x} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \cos \left(\theta_{1}\right) \dot{\theta}_{1}-\dot{L}_{3} \sin \left(\theta_{1}\right)-L_{2} \cos \left(\theta_{1}\right) \dot{\theta}_{1} \\
+\dot{z}_{1}+2 L_{x} \cos \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-\dot{L}_{3} \cos \left(\theta_{1}\right)+L_{3} \sin \left(\theta_{1}\right) \dot{\theta}_{1}
+\end{array}\right]  \tag{3.22}\\
+\vec{v}_{4}=\left[\begin{array}{c}
+\dot{x}_{4} \\
+\dot{z}_{4}
+\end{array}\right]=\left[\begin{array}{l}
+\dot{x}_{1}+L_{x} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \cos \left(\theta_{1}\right) \dot{\theta}_{1}+\dot{L}_{4} \sin \left(\theta_{1}\right)+L_{4} \cos \left(\theta_{1}\right) \dot{\theta}_{1} \\
+\dot{z}_{1}-L_{x} \cos \left(\theta_{1}\right) \dot{\theta}_{1}-L_{z} \sin \left(\theta_{1}\right) \dot{\theta}_{1}-\dot{L}_{4} \cos \left(\theta_{1}\right)+L_{4} \sin \left(\theta_{1}\right) \dot{\theta}_{1}
+\end{array}\right] \tag{3.23}
+\end{gather*}
+
+
+With these expressions for the velocities of the masses over time, as a function of the relative distances between the tops of the columns, it is now possible to define the kinetic energy of the system. The kinetic energy, potential energy, and dissipation function for the TMD model are defined by equations 3.24-3.26
+
+
+\begin{align*}
+T= & \frac{1}{2} m_{1} \dot{x}_{1}^{2}+\frac{1}{2} m_{1} \dot{z}_{1}^{2}+\frac{1}{2}\left(J_{1}+J_{2}+J_{3}+J_{4}\right) \dot{\theta}_{1}^{2}+ \\
+& \frac{1}{2} m_{2} \dot{x}_{2}^{2}+\frac{1}{2} m_{2} \dot{z}_{2}^{2}+\frac{1}{2} m_{3} \dot{x}_{3}^{2}+\frac{1}{2} m_{3} \dot{z}_{3}^{2}+\frac{1}{2} m_{4} \dot{x}_{4}^{2}+\frac{1}{2} m_{4} \dot{z}_{4}^{2}  \tag{3.24}\\
+U= & \frac{1}{2} k_{2}\left(L_{2,0}-L_{2}\right)^{2}+\frac{1}{2} k_{3}\left(L_{3,0}-L_{3}\right)^{2}+\frac{1}{2} k_{4}\left(L_{4,0}-L_{4}\right)^{2} \tag{3.25}
+\end{align*}
+
+
+
+\begin{equation*}
+R=\frac{1}{2} c_{2} \dot{L}_{2}^{2}+\frac{1}{2} c_{3} \dot{L}_{3}^{2}+\frac{1}{2} c_{4} \dot{L}_{4}^{2} \tag{3.26}
+\end{equation*}
+
+
+This model is completed by carrying out the Euler-Lagrange equation, using equations 3.243.26, for each degree of freedom and then formatting the resulting equations of motion such that they can be solved using a differential equation solver. For the TMD and optimal TID model, the Euler-Lagrange equation is carried out symbolically and formatted using MATLAB.
+
+\subsection*{3.6 Overall System Properties}
+Before conducting the optimizations, it is necessary to determine the overall and mass, CG, and inertia for a platform plus wind turbine system. All masses, CGs, and inertias of the subcomponents are taken from two NREL technical reports [16] [14]. Robertson's, "definition of a semisubmersible floating system" report [16], discussed in the verification section, is used to determine the system properties for the platform and tower. While Jonkman's, "definition of a 5 MW reference wind turbine" report, is used to determine the system properties for the nacelle and rotor. The necessary system properties of the sub-components and overall system are presented in Table 3.9, while a diagram showing the locations of the relevant CGs is shown in Figure 3.8. The CG values are z-values with respect to the SWL, x and y CG values are considered to be zero for this study. The overall CG for the system is calculated using Equation 3.33.
+
+
+\begin{equation*}
+C G_{\text {Overall }}=\sum_{i=1}^{N} \frac{m_{i} * C G_{i}}{m_{i}} \tag{3.33}
+\end{equation*}
+
+
+Where the subscript " i " indicates a certain sub-component and " $N$ " is the total number of sub-components, four in this case. The inertia values for the sub-components are with respect to the axis of rotation located at the overall CG. Platform and tower inertia values\\
+\includegraphics[max width=\textwidth, center]{2025_01_01_4bd0198bd64acbc3e3f3g-13}
+
+Figure 3.8: 2-D Diagram of the platform plus wind turbine system with labels for all relevant centers of gravity\\
+are obtained using the parallel axis theorem, for example:
+
+
+\begin{equation*}
+I_{\text {Tower }}=I_{\text {Tower, }, G}+m_{\text {Tower }} R^{2} \tag{3.34}
+\end{equation*}
+
+
+where, $I_{\text {Tower }, C G}$ is the inertia of the tower with respect to its own CG and $R$ is the distance from the towers CG to the overall CG. Both of these values can be found in the technical report mentioned earlier. The rotor and nacelle are considered to be point masses, given their relatively small inertias with respect to their own CGs. Therefore, the inertia is simply equal to:
+
+
+\begin{equation*}
+I=m R^{2} \tag{3.35}
+\end{equation*}
+
+
+for both of those components. The overall inertia is simply the sum of all sub-component inertias. These overall mass and inertia values are used for future optimization and provide a simplified yet accurate representation of the complete platform plus wind turbine system.\\
+Table 3.9: System properties for the complete platform plus wind turbine system. CG values are with respect z-values with respect to the SWL and inertia values of sub-components are with respect to the overall CG
+
+\begin{center}
+\begin{tabular}{r|c|c|c|c}
+\hline
+\multicolumn{6}{|c}{Overall System Properties} \\
+\hline
+ & Platform & Tower & Nacelle & Rotor &  \\
+Mass $(\mathrm{kg})$ & $1.3473 \mathrm{E}+07$ & 249,780 & 240,000 & 110,000 &  \\
+Overall &  &  &  &  &  \\
+\hline
+CG $(\mathrm{m})$ & -13.46 & 43.4 & 89.35 & 90 &  \\
+Inertia $\left(k g-m^{2}\right)$ & $7.067 \mathrm{E}+09$ & $8.347 \mathrm{E}+08$ & $2.364 \mathrm{E}+09$ & $1.098 \mathrm{E}+09$ &  \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\end{document}

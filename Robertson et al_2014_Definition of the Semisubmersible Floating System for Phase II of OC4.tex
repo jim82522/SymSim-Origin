@@ -1,0 +1,1081 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=cyan,}
+\urlstyle{same}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\graphicspath{ {./images/} }
+\usepackage{caption}
+\usepackage{multirow}
+
+\title{Definition of the Semisubmersible Floating System for Phase II of OC4 }
+
+\author{C. Luan\\
+Norwegian University of Science}
+\date{}
+
+
+\begin{document}
+\maketitle
+\captionsetup{singlelinecheck=false}
+
+
+\section*{Technical Report}
+NREL/TP-5000-60601\\
+September 2014
+
+\section*{Definition of the Semisubmersible Floating System for Phase II of OC4 }
+
+
+\section*{A. Goupee and A. Coulling University of Maine}
+Prepared under Task No. WE14.5A01
+
+\section*{NOTICE}
+This report was prepared as an account of work sponsored by an agency of the United States government. Neither the United States government nor any agency thereof, nor any of their employees, makes any warranty, express or implied, or assumes any legal liability or responsibility for the accuracy, completeness, or usefulness of any information, apparatus, product, or process disclosed, or represents that its use would not infringe privately owned rights. Reference herein to any specific commercial product, process, or service by trade name, trademark, manufacturer, or otherwise does not necessarily constitute or imply its endorsement, recommendation, or favoring by the United States government or any agency thereof. The views and opinions of authors expressed herein do not necessarily state or reflect those of the United States government or any agency thereof.
+
+This report is available at no cost from the National Renewable Energy Laboratory (NREL) at \href{http://www.nrel.gov/publications}{www.nrel.gov/publications}.
+
+Available electronically at \href{http://www.osti.gov/scitech}{http://www.osti.gov/scitech}\\
+Available for a processing fee to U.S. Department of Energy and its contractors, in paper, from:\\
+U.S. Department of Energy
+
+Office of Scientific and Technical Information\\
+P.O. Box 62
+
+Oak Ridge, TN 37831-0062\\
+phone: 865.576.8401\\
+fax: 865.576.5728\\
+email: \href{mailto:reports@adonis.osti.gov}{mailto:reports@adonis.osti.gov}\\
+Available for sale to the public, in paper, from:\\
+U.S. Department of Commerce
+
+National Technical Information Service\\
+5285 Port Royal Road\\
+Springfield, VA 22161\\
+phone: 800.553.6847\\
+fax: 703.605.6900\\
+email: \href{mailto:orders@ntis.fedworld.gov}{orders@ntis.fedworld.gov}\\
+online ordering: \href{http://www.ntis.gov/help/ordermethods.aspx}{http://www.ntis.gov/help/ordermethods.aspx}
+
+\section*{Table of Contents}
+List of Figures ..... iv\\
+List of Tables ..... iv\\
+1 Introduction ..... 1\\
+2 Tower Properties ..... 3\\
+3 Floating Platform Structural Properties ..... 5\\
+3.1 General Properties ..... 5\\
+3.2 Flexible Properties ..... 9\\
+3.3 Coordinate System ..... 10\\
+4 Floating Platform Hydrodynamic Properties ..... 11\\
+4.1 Overview ..... 11\\
+4.2 Hydrostatics ..... 11\\
+4.3 Hydrodynamics ..... 12\\
+4.3.1 Dimensionless Numbers for Flow/Structure Interaction ..... 12\\
+4.3.2 Potential-Flow Theory ..... 16\\
+4.3.3 Morison's Equation ..... 20\\
+4.3.4 Quadratic Drag for Other Models ..... 24\\
+4.4 Summary ..... 25\\
+5 Mooring System Properties ..... 26\\
+5.1 Overview ..... 26\\
+5.2 Linearized Mooring Model ..... 27\\
+5.3 Nonlinear Mooring Model ..... 28\\
+5.4 Nonlinear Mooring Model with One Line ..... 31\\
+6 Control System Properties ..... 34\\
+References ..... 35\\
+Appendix I: Calculation of Average $C_{d}$ Value ..... 37
+
+\section*{List of Figures}
+Figure 1-1: DeepCwind floating wind system design ..... 1\\
+Figure 3-1: As-built picture of DeepCwind semisubmersible for $\mathbf{1 / 5 0 t h}$ scale tests ..... 5\\
+Figure 3-2: Plan (left) and side (right) view of the DeepCwind semisubmersible platform (abbreviations can be found in Table 3-2) ..... 6\\
+Figure 3-3: Side view of platform walls and caps (abbreviations can be found in Table 3-2) ..... 6\\
+Figure 4-1: Dimensionless parameters for the OC4 DeepCwind semisubmersible ..... 15\\
+Figure 4-2: Hydrodynamic wave excitation per unit amplitude for the OC4 semisubmersible for $0^{\circ}$ wave heading ..... 17\\
+Figure 4-3: Hydrodynamic added mass and damping for the OC4-DeepCwind semisubmersible ..... 18\\
+Figure 4-4: Simplified plan footprint of the OC4 semisubmersible ..... 19\\
+Figure 4-5: Radiation impulse-response functions for the OC4-DeepCwind semisubmersible ..... 20\\
+Figure 4-6: Distribution of the drag coefficient as a function of the Re number ..... 22\\
+Figure 5-1: Mooring line arrangement ..... 27\\
+Figure 5-2: Load-displacement relationships for the OC3-Hywind mooring system in 1D ..... 30\\
+Figure 5-3: Load-displacement relationships for the OC4 DeepCwind semisubmersible mooring system in 2D ..... 31\\
+Figure 5-4: Mooring line in a local coordinate system ..... 32\\
+Figure 5-5: Load-displacement relationships for one mooring line ..... 33\\
+Figure AI-1: Variation of the drag coefficient across all sea-states. The mean value for $\mathbf{C}_{d}$ at incremental depths is also registered in the figures ..... 38\\
+List of Tables\\
+Table 2-1: Distributed Tower Properties ..... 4\\
+Table 2-2: Undistributed Tower Properties ..... 4\\
+Table 3-1: Floating Platform Geometry ..... 7\\
+Table 3-2: Member Geometry ..... 7\\
+Table 3-3: Floating Platform Structural Properties ..... 9\\
+Table 3-4: Properties of Members ..... 10\\
+Table 4-1: Applicable Sections for Hydrodynamics Modeling Approaches ..... 11\\
+Table 4-2: Periodic Sea State Definitions ..... 14\\
+Table 4-3: Ratio of Diameter/Wave Length ..... 15\\
+Table 4-4: Mean $\boldsymbol{C}_{\boldsymbol{d}}$ Values Across All Sea States for the Full-Scale OC4 Semisubmersible ..... 22\\
+Table 4-5: Quadratic Drag Coefficients for the FAST Model ..... 24\\
+Table 4-6: Floating Platform Hydrodynamic Properties ..... 25\\
+Table 5-1: Mooring System Properties ..... 26\\
+Table 6-1: Baseline Control System Property Modifications ..... 34
+
+\section*{1 Introduction}
+Phase II of the Offshore Code Comparison Collaboration Continuation (OC4) project involved modeling of a semisubmersible floating offshore wind system as shown below in Figure 1-1. This report documents the specifications of the floating system, which were needed by the OC4 participants for building aero-hydro-servo-elastic models.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-06}
+\captionsetup{labelformat=empty}
+\caption{Figure 1-1: DeepCwind floating wind system design}
+\end{center}
+\end{figure}
+
+OC4 is a continuation of the OC3 project (Offshore Code Comparison Collaboration) that examined three different fixed-bottom and one floating offshore wind systems. The floating concept analyzed for OC3 was the OC3-Hywind system (Jonkman 2010), a spar concept. For
+
+OC4, a semisubmersible design developed for the DeepCwind project is used. DeepCwind is a U.S.-based project aimed at generating test data for use in validating floating offshore wind turbine modeling tools. In the first phase of this project, three different floating wind turbine configurations were tested at $1 / 50^{\text {th }}$ scale in a wave basin under combined wind/wave loading (Goupee, et al 2012). The three configurations tested are considered to span the design space of floating wind turbine concepts. They included a spar similar to the OC3-Hywind, a tension-leg platform, and a semisubmersible. Analyzing the DeepCwind semisubmersible design in the OC4 project (at full scale) creates the opportunity for a follow-on project related to validation of the simulated dynamics of the system by comparison to the wave-tank data. The focus of OC4, however, was verification of modeling tools by comparing results of simulated responses between various tools.
+
+The semisubmersible substructure design examined in this phase is based on the as-built configuration used in the DeepCwind tests. The as-built tower and turbine from these tests, however, were not used. Instead, the turbine specification for OC4 Phase II was the National Renewable Energy Laboratory (NREL) offshore 5-MW baseline wind turbine (Jonkman, et al 2009), which is a representative utility-scale, multimegawatt turbine. This turbine was used in the OC3 project and was used in all phases of OC4 as well. The tower supporting the wind turbine changes slightly between the different phases, depending on the design of the substructure (jacket, semisubmersible) chosen. The control system properties also change to accommodate the differences in system dynamics.
+
+This report presents the data needed to support modeling activities for Phase II of the OC4 project. The material is summarized in the following sections:
+
+\begin{itemize}
+  \item Section 2: Tower Properties
+  \item Section 3: Floating Platform Structural Properties
+  \item Section 4: Floating Platform Hydrodynamic Properties
+  \item Section 5: Mooring System Properties
+  \item Section 6: Control System Properties
+\end{itemize}
+
+\section*{2 Tower Properties}
+The tower used for the OC4-DeepCwind semisubmersible is nearly identical to the OC3-Hywind spar-buoy tower. The only difference is the tower mode shapes, which are used by some tools to represent the flexibility of the tower. The mode shapes differ due to the change in boundary conditions at the support of the tower resulting from changes in the support platform and mooring. This section summarizes the general tower properties and is identical to the information provided in the floating system definition document for OC3 Phase IV (Jonkman 2010).
+
+The base of the tower is coincident with the top of the main column of the semisubmersible and is located at an elevation of 10 m above the still water level (SWL). The top of the tower is coincident with the yaw bearing and is located at an elevation of 87.6 m above the SWL. This tower-top elevation-and the corresponding $90-\mathrm{m}$ elevation of the hub above the SWL-is consistent with the land-based version of the NREL 5-MW baseline wind turbine (as given in [Jonkman et al, 2009]). These properties are all relative to the undisplaced position of the platform.
+
+The distributed properties of the tower for the NREL 5-MW baseline wind turbine atop the OC4 DeepCwind semisubmersible are founded on the base diameter of 6.5 m , which matches the diameter of the main column of the semisubmersible (see Section 3), and the tower-base thickness ( 0.027 m ), top diameter ( 3.87 m ) and thickness ( 0.019 m ), and effective mechanical steel properties of the tower used in the DOWEC study (as given in Table 9 on page 31 of [Kooijman, et al 2003]). The Young's modulus was taken to be 210 GPa , the shear modulus was taken to be 80.8 GPa , and the effective density of the steel was taken to be $8,500 \mathrm{~kg} / \mathrm{m}^{3}$. The density of $8,500 \mathrm{~kg} / \mathrm{m}^{3}$ was meant to be an increase above steel's typical value of $7,850 \mathrm{~kg} / \mathrm{m}^{3}$ to account for paint, bolts, welds, and flanges that are not included in the tower thickness data. This value is only used for the density of steel in the tower and not elsewhere in the structure. The radius and thickness of the tower are assumed to be linearly tapered from the tower base to tower top. Table 2-1 gives the resulting distributed tower properties.
+
+The entries in the first column, "Elev," are the vertical locations along the tower centerline relative to the SWL. "HtFr" is the fractional height along the tower centerline from the tower base ( 0.0 ) to the tower top ( 1.0 ). The rest of the columns are similar to those described for the distributed blade properties presented in (Jonkman, et al 2009). There is no offset in the center of gravity for the individual sections.
+
+The resulting overall (integrated) tower mass is $249,718 \mathrm{~kg}$ and is centered (i.e. the center of mass [CM]) of the tower, is located] at 43.4 m along the tower centerline above the SWL. This is derived from the overall tower length of 77.6 m .
+
+A structural-damping ratio of $1 \%$ critical is specified for all modes of the isolated tower (cantilevered atop a rigid foundation without the rotor-nacelle assembly mass present), which corresponds to the values used in the DOWEC study (from page 21 of [Kooijman, et al 2003]).
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 2-1: Distributed Tower Properties}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|}
+\hline
+Elev (m) & HtFr (-) & TMassDen (kg/m) & TwFAStif ( $\mathbf{N}-\mathbf{m}^{\mathbf{2}}$ ) & TwSSStif ( $\mathrm{N}-\mathrm{m}^{2}$ ) & TwGJStif ( $\mathbf{N}-\mathbf{m}^{\mathbf{2}}$ ) & TWEAStif (N) & TwFAIner (kg-m) & TwSSIner (kg-m) \\
+\hline
+10.0 & 0.0 & 4667.00 & $603.903 \mathrm{E}+9$ & $603.903 \mathrm{E}+9$ & 464.718E+9 & $115.302 \mathrm{E}+9$ & 24443.7 & 24443.7 \\
+\hline
+17.76 & 0.1 & 4345.48 & $517.644 \mathrm{E}+9$ & $517.644 \mathrm{E}+9$ & 398.339E+9 & $107.354 \mathrm{E}+9$ & 20952.2 & 20952.2 \\
+\hline
+25.52 & 0.2 & 4034.76 & $440.925 \mathrm{E}+9$ & $440.925 \mathrm{E}+9$ & 339.303E+9 & $99.682 \mathrm{E}+9$ & 17847.0 & 17847.0 \\
+\hline
+33.28 & 0.3 & 3735.44 & $373.022 \mathrm{E}+9$ & $373.022 \mathrm{E}+9$ & 287.049E+9 & $92.287 \mathrm{E}+9$ & 15098.5 & 15098.5 \\
+\hline
+41.04 & 0.4 & 3447.32 & $313.236 \mathrm{E}+9$ & $313.236 \mathrm{E}+9$ & $241.043 \mathrm{E}+9$ & $85.169 \mathrm{E}+9$ & 12678.6 & 12678.6 \\
+\hline
+48.80 & 0.5 & 3170.40 & $260.897 \mathrm{E}+9$ & $260.897 \mathrm{E}+9$ & $200.767 \mathrm{E}+9$ & 78.328E+9 & 10560.1 & 10560.1 \\
+\hline
+56.56 & 0.6 & 2904.69 & $245.365 \mathrm{E}+9$ & $245.365 \mathrm{E}+9$ & $165.729 \mathrm{E}+9$ & $71.763 \mathrm{E}+9$ & 8717.2 & 8717.2 \\
+\hline
+64.32 & 0.7 & 2650.18 & $176.028 \mathrm{E}+9$ & $176.028 \mathrm{E}+9$ & $135.458 \mathrm{E}+9$ & $65.475 \mathrm{E}+9$ & 7124.9 & 7124.9 \\
+\hline
+72.08 & 0.8 & 2406.88 & 142.301E+9 & 142.301E+9 & $109.504 \mathrm{E}+9$ & $59.464 \mathrm{E}+9$ & 5759.8 & 5759.8 \\
+\hline
+79.84 & 0.9 & 2174.77 & $113.630 \mathrm{E}+9$ & $113.630 \mathrm{E}+9$ & 87.441E+9 & $53.730 \mathrm{E}+9$ & 4599.3 & 4599.3 \\
+\hline
+87.60 & 1.0 & 1953.87 & $89.488 \mathrm{E}+9$ & $89.488 \mathrm{E}+9$ & $68.863 \mathrm{E}+9$ & $48.272 \mathrm{E}+9$ & 3622.1 & 3622.1 \\
+\hline
+\multicolumn{5}{|l|}{\begin{tabular}{l}
+$\mathrm{HtFr}=$ Height Fraction \\
+TMassDen = Tower Mass Density \\
+TwFAStif = Tower Fore/Aft Stiffness \\
+TwSSStif = Tower Side/Side Stiffness \\
+\end{tabular}} & \multicolumn{4}{|l|}{\begin{tabular}{l}
+TwGJStif = Tower GJ Stiffness \\
+TWEAStif = Tower EA Stiffness \\
+TwFAIner = Tower Fore/Aft Inertia \\
+TwSSIner = Tower Side/Side Inertia \\
+\end{tabular}} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Table 2-2 summarizes the undistributed tower properties discussed in this section.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 2-2: Undistributed Tower Properties}
+\begin{tabular}{l|l}
+\hline
+Elevation to Tower Base (Platform Top) Above SWL & 10 m \\
+\hline
+Elevation to Tower Top (Yaw Bearing) Above SWL & 87.6 m \\
+\hline
+Overall (Integrated) Tower Mass & $249,718 \mathrm{~kg}$ \\
+\hline
+CM Location of Tower Above SWL Along Tower Centerline & 43.4 m \\
+\hline
+Tower Structural-Damping Ratio (All Modes) & $1 \%$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\section*{3 Floating Platform Structural Properties}
+\subsection*{3.1 General Properties}
+Details of the floating platform structure are provided in Figure 3-1 and Figure 3-2 (an explanation of the abbreviations for the members is provided in Table 3-2). The draft of the platform is 20 m . The tower is cantilevered at an elevation of 10 m above the SWL to the top of the main column (MC) of the floating platform. Between the top and bottom of the platform, the OC4 DeepCwind semisubmersible consists of a main column attached to the tower and three offset columns that are connected to the main column through a series of smaller diameter pontoons and cross members. There are five sets of these smaller members (members in black in Figure 3-1):
+
+\begin{itemize}
+  \item Two sets of three pontoons (for a total of six members) connecting the offset columns form a triangle (or delta), at the top (DU 1-3) and bottom (DL 1-3) of the semisubmersible
+  \item Two sets of three pontoons (for a total of six members) connecting the offset columns with the main column form a y-connection at the top (YU 1-3) and bottom (YL 1-3) of the semisubmersible
+  \item Three cross braces connecting the bottom of the main column with the top of the offset columns
+\end{itemize}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-10}
+\captionsetup{labelformat=empty}
+\caption{Figure 3-1: As-built picture of DeepCwind semisubmersible for 1/50th scale tests}
+\end{center}
+\end{figure}
+
+Each offset column (UC 1-3) starts above the SWL and continues beneath the water. At the base of the three offset columns is a larger diameter cylinder, or base column (BC 1-3), which helps to suppress motion (particularly in the heave direction, but also in surge, sway, roll, and pitch). A summary of the geometry, including the diameters of each of the members is given in Table 3-1 and Table 3-2. These properties are all relative to the undisplaced position of the platform. The walls and boundaries of the caps are shown in Figure 3-3.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-11(1)}
+\captionsetup{labelformat=empty}
+\caption{Figure 3-1: Plan (left) and side (right) view of the DeepCwind semisubmersible platform (abbreviations can be found in Table 3-2)}
+\end{center}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-11}
+\captionsetup{labelformat=empty}
+\caption{Figure 3-1: Side view of platform walls and caps (abbreviations can be found in Table 3-2)}
+\end{center}
+\end{figure}
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 3-1: Floating Platform Geometry}
+\begin{tabular}{|l|l|}
+\hline
+Depth of platform base below SWL (total draft) & 20 m \\
+\hline
+Elevation of main column (tower base) above SWL & 10 m \\
+\hline
+Elevation of offset columns above SWL & 12 m \\
+\hline
+Spacing between offset columns & 50 m \\
+\hline
+Length of upper columns & 26 m \\
+\hline
+Length of base columns & 6 m \\
+\hline
+Depth to top of base columns below SWL & 14 m \\
+\hline
+Diameter of main column & 6.5 m \\
+\hline
+Diameter of offset (upper) columns & 12 m \\
+\hline
+Diameter of base columns & 24 m \\
+\hline
+Diameter of pontoons and cross braces & 1.6 m \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 3-: Member Geometry}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+Column Name & Abbr. & Start location (X,Y,Z) & End location (X,Y,Z) & Length (m) & Wall Thick. (m) \\
+\hline
+Main Column & MC & (0, 0,-20) & (0, 0, 10) & 30 & 0.03 \\
+\hline
+Upper Column 1 & UC1 & (14.43, 25, -14) & (14.43, 25, 12) & 26 & 0.06 \\
+\hline
+Upper Column 2 & UC2 & (-28.87, 0, -14) & (-28.87, 0, 12) & 26 & 0.06 \\
+\hline
+Upper Column 3 & UC3 & (14.43, -25, -14) & (14.43, -25, 12) & 26 & 0.06 \\
+\hline
+Base Column 1 & BC1 & (14.43, 25, -20) & (14.43, 25, -14) & 6 & 0.06 \\
+\hline
+Base Column 2 & BC2 & (-28.87, 0, -20) & (-28.87, 0, -14) & 6 & 0.06 \\
+\hline
+Base Column 3 & BC3 & (14.43, -25, -20) & (14.43, -25, -14) & 6 & 0.06 \\
+\hline
+Delta Pontoon, Upper 1 & DU1 & (9.20, 22, 10) & (-23.67, 3, 10) & 38 & 0.0175 \\
+\hline
+Delta Pontoon, Upper 2 & DU2 & (-23.67, -3, 10) & (9.20, -22, 10) & 38 & 0.0175 \\
+\hline
+Delta Pontoon, Upper 3 & DU3 & (14.43, -19, 10) & (14.43, 19, 10) & 38 & 0.0175 \\
+\hline
+Delta Pontoon, Lower 1 & DL1 & (4, 19, -17) & (-18.47, 6, -17) & 26 & 0.0175 \\
+\hline
+Delta Pontoon, Lower 2 & DL2 & (-18.47, -6, -17) & (4, -19, -17) & 26 & 0.0175 \\
+\hline
+Delta Pontoon, Lower 3 & DL3 & (14.43, -13, -17) & (14.43, 13, -17) & 26 & 0.0175 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+Y Pontoon, Upper 1 & YU1 & (1.625, 2.815, 10) & (11.43, 19.81, 10) & 19.62 & 0.0175 \\
+\hline
+Y Pontoon, Upper 2 & YU2 & (-3.25, 0, 10) & (-22.87, 0, 10) & 19.62 & 0.0175 \\
+\hline
+Y Pontoon, Upper 3 & YU3 & (1.625, -2.815, 10) & (11.43, -19.81, 10) & 19.62 & 0.0175 \\
+\hline
+Y Pontoon, Lower 1 & YL1 & (1.625, 2.815, -17) & (8.4, 14.6, -17) & 13.62 & 0.0175 \\
+\hline
+Y Pontoon, Lower 2 & YL2 & (-3.25, 0, -17) & (-16.87, 0, -17) & 13.62 & 0.0175 \\
+\hline
+Y Pontoon, Lower 3 & YL3 & (1.625, -2.815, -17) & (8.4, -14.6, -17) & 13.62 & 0.0175 \\
+\hline
+Cross Brace 1 & CB1 & (1.625, 2.815, -16.2) & (11.43, 19.81, 9.13) & 32.04 & 0.0175 \\
+\hline
+Cross Brace 2 & CB2 & (-3.25, 0, -16.2) & (-22.87, 0, 9.13) & 32.04 & 0.0175 \\
+\hline
+Cross Brace 3 & CB3 & (1.625, -2.815, -16.2) & (11.43, -19.81, 9.13) & 32.04 & 0.0175 \\
+\hline
+Upper Col. Top Cap & UCTC &  &  &  & 0.06 \\
+\hline
+Upper Col. Bottom Cap & UCBC &  &  &  & 0.06 \\
+\hline
+Base Col. Top Cap & BCTC &  &  &  & 0.06 \\
+\hline
+Base Col. Bottom Cap & BCBC &  &  &  & 0.06 \\
+\hline
+Main Col. bottom cap & MCBC &  &  &  & 0.03 \\
+\hline
+\end{tabular}
+\end{center}
+
+The mass, including ballast, of the floating platform is $1.3473 \mathrm{E}+7 \mathrm{~kg}$. This mass was calculated such that the combined weight of the rotor-nacelle assembly, tower, and floating platform, plus the weight of the mooring system (not including the small portion resting on the seafloor) in water balances with the buoyancy (i.e. weight of the displaced fluid) of the undisplaced platform in still water. The CM of the floating platform, which includes everything except the tower, rotor-nacelle assembly, and moorings, is located at 13.46 m along the platform centerline below the SWL. This value was set so that the overall system CM matched that of the scale-model DeepCwind system. The roll and pitch inertias of the floating platform about its CM are both $6.827 \mathrm{E}+9 \mathrm{~kg}-\mathrm{m}^{2}$ about the platform $x$-axis and $y$-axis respectively, and the yaw inertia of the floating platform about its centerline is $1.226 \mathrm{E}+10 \mathrm{~kg}-\mathrm{m}^{2}$.
+
+Table 3-3 summarizes the undisplaced platform properties discussed in this section.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 3-]: Floating Platform Structural Properties}
+\begin{tabular}{l|l}
+\hline
+Platform mass, including ballast & $1.3473 \mathrm{E}+7 \mathrm{~kg}$ \\
+\hline
+CM location below SWL & 13.46 m \\
+\hline
+Platform roll inertia about CM & $6.827 \mathrm{E}+9 \mathrm{~kg}-\mathrm{m}^{2}$ \\
+\hline
+Platform pitch inertia about CM & $6.827 \mathrm{E}+9 \mathrm{~kg}-\mathrm{m}^{2}$ \\
+\hline
+Platform yaw inertia about CM & $1.226 \mathrm{E}+10 \mathrm{~kg}-\mathrm{m}^{2}$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection*{3.2 Flexible Properties}
+The flexible properties of the OC4-DeepCwind semisubmersible were derived by the authors to achieve a prescribed set of values for the metal mass of the system and water ballasting. The total metal mass of the structure is $3.8522 \mathrm{E}+6 \mathrm{~kg}$, and the total water mass is $9.6208 \mathrm{E}+6 \mathrm{~kg}$. To match these specified values, steel (density $=7850 \mathrm{~kg} / \mathrm{m}^{\wedge} 3$ ) was used for all members with wall thicknesses as defined in Table 3-2.
+
+An ANSYS model of the structure with these dimensions was built, and it was found that the free-free bending modes of the platform were fairly low, most likely because the pontoon and cross members were reasonably sized for a model-scale semisubmersible but too narrow at full scale. Based on input from commercial developers, the bending stiffness of the members was increased until the lowest free-free bending mode was greater than 3 Hz . This was accomplished by increasing the Young's Modulus of steel for all members from a typical value of 2.10E+2 GPa to $2.10 \mathrm{E}+4 \mathrm{GPa}$, an increase of two orders of magnitude. We chose to increase the Young's Modulus, rather than change the member size to achieve a desired bending stiffness, to stay consistent with the DeepCwind geometry and weights. For a realistic full-scale system, the size of the cross braces and pontoons would need to be increased and internal stiffeners would need to be added to the columns. The model-scale DeepCwind system was built using aluminum wrapped around a foam core, which provided an increased stiffness of the individual members. For those modeling the system as beams, the goal is to have an effective bending stiffness (EI) that is comparable to a member with the wall thicknesses and Young's Modulus described above. These $E I$ values are summarized in Table 3-4, as well as the torsional (GJ) and extensional stiffness $(E A)$. These stiffness values are calculated based on the cross-sectional geometry; however, it may not be appropriate to effectively model the base columns as beams because of their low aspect ratio. In the calculation of the shear modulus ( $G$ ), a Poisson's ratio of 0.33 was used. The structural damping ratio for all members is set at a value of $1 \%$.
+
+Table 3-4 also provides a description of the mass per unit length of each member and the total mass for that member. One should note that the end caps (UCTC, UCBC, BCBC, and MCBC) are located inside the walls of the cylinders. It is up to the modeler to determine how to incorporate these end caps and the ballasting that is described next.
+
+The structure is ballasted with water (density $=1025 \mathrm{~kg} / \mathrm{m}^{3}$ ) in the offset columns. The water is compartmentalized and is not allowed to move or slosh. The three upper columns are filled with water from the bottom up to 6.17 m below the SWL, and the base columns are filled from draft to 5.1078 m above draft. To achieve a platform CM that matched that of the model-scale
+
+DeepCwind system, the base columns were not completely filled. There is no water ballast in the pontoons, cross braces, or main column.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 3-: Properties of Members}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+Member Name & Metal mass (kg) & Mass per unit length ( kg/m) & EI ( $N-m^{2}$ ) & $\boldsymbol{G} \boldsymbol{J}$ ( $\boldsymbol{N} \boldsymbol{-} \boldsymbol{m}^{\mathbf{2}}$ ) & EA (N) \\
+\hline
+MC & $1.436 \mathrm{E}+05$ & $4.787 \mathrm{E}+03$ & $6.701 \mathrm{E}+13$ & $5.038 \mathrm{E}+13$ & $1.281 \mathrm{E}+13$ \\
+\hline
+UC & $4.594 \mathrm{E}+05$ & $1.767 \mathrm{E}+04$ & $8.423 \mathrm{E}+14$ & $6.333 \mathrm{E}+14$ & $4.726 \mathrm{E}+13$ \\
+\hline
+BC & $2.125 \mathrm{E}+05$ & $3.542 \mathrm{E}+04$ & $6.789 \mathrm{E}+15$ & $5.105 \mathrm{E}+15$ & $9.476 \mathrm{E}+13$ \\
+\hline
+DU & $2.599 \mathrm{E}+04$ & $6.830 \mathrm{E}+02$ & $5.720 \mathrm{E}+11$ & $4.301 \mathrm{E}+11$ & $1.827 \mathrm{E}+12$ \\
+\hline
+DL & $1.778 \mathrm{E}+04$ & $6.830 \mathrm{E}+02$ & $5.720 \mathrm{E}+11$ & $4.301 \mathrm{E}+11$ & $1.827 \mathrm{E}+12$ \\
+\hline
+YU & $1.329 \mathrm{E}+04$ & $6.830 \mathrm{E}+02$ & $5.720 \mathrm{E}+11$ & $4.301 \mathrm{E}+11$ & $1.827 \mathrm{E}+12$ \\
+\hline
+YL & $9.164 \mathrm{E}+03$ & $6.830 \mathrm{E}+02$ & $5.720 \mathrm{E}+11$ & $4.301 \mathrm{E}+11$ & $1.827 \mathrm{E}+12$ \\
+\hline
+CB & $2.142 \mathrm{E}+04$ & $6.830 \mathrm{E}+02$ & $5.720 \mathrm{E}+11$ & $4.301 \mathrm{E}+11$ & $1.827 \mathrm{E}+12$ \\
+\hline
+UCTC & $5.221 \mathrm{E}+04$ & -- & -- & -- & -- \\
+\hline
+UCBC & $5.327 \mathrm{E}+04$ & -- & -- & -- & -- \\
+\hline
+BCTC & $1.577 \mathrm{E}+05$ & -- & -- & -- & -- \\
+\hline
+BCBC & $2.109 \mathrm{E}+05$ & -- & -- & -- & -- \\
+\hline
+MCBC & $7.671 \mathrm{E}+03$ & -- & -- & -- & -- \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection*{3.3 Coordinate System}
+In the following sections, several of the platform specifications refer to an inertial reference frame and platform degrees-of-freedom (DOFs). In these sections, $X, Y$, and $Z$ represent the set of orthogonal axes of the inertial reference frame, with the $X Y$-plane designating the SWL and the $Z$-axis directed upward (opposite gravity) along the centerline of the undisplaced platform. The $X$-axis is the nominal wind direction (a wind direction of zero) and the $Y$-axis is lateral to the left when looking downwind. The direction of the $X$ and $Y$ axes in relation to the structure is shown in Figure 3-2. The rigid-body platform DOFs include translational surge, sway, and heave motions and rotational roll, pitch, and yaw motions. Positive surge is defined along the positive $X$-axis, sway is along the $Y$-axis, and heave is along the $Z$-axis. Positive roll is defined about the positive $X$-axis, pitch is about the $Y$-axis, and yaw is about the $Z$-axis.
+
+\section*{4 Floating Platform Hydrodynamic Properties}
+\subsection*{4.1 Overview}
+Hydrodynamic loads on offshore wind systems include contributions from linear hydrostatics, linear excitation from incident waves, linear radiation from outgoing waves (generated by platform motion), and nonlinear effects. Depending on the code being used, each of these components may be treated in a different manner. Some codes may use a potential theory-based approach for modeling the hydrodynamics, some may use Morison's equation, and some may use a combination of the two. Depending on which approach is used, only some of the sections in this chapter are applicable (see Table 4-1).
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4-: Applicable Sections for Hydrodynamics Modeling Approaches}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\multirow[b]{2}{*}{Hydrodynamics modeling approach} & \multicolumn{4}{|c|}{Applicable Sections} \\
+\hline
+ & Section 4.2 Hydrostatics & Section 4.3.2 Potential flow theory & Section 4.3.3 Morison's Eq. & Section 4.4 Additional damping \\
+\hline
+Potential flow theory only & X & X &  & X \\
+\hline
+Morison's equation only & X & \multicolumn{2}{|c|}{\multirow[t]{2}{*}{\begin{tabular}{l}
+X \\
+X \\
+X \\
+\end{tabular}}} &  \\
+\hline
+Potential theory and Morison's equation & X &  &  &  \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+X = Needed if Morison-only model neglects buoyancy
+
+\subsection*{4.2 Hydrostatics}
+If using a code with either a potential-flow theory or Morison-based approach that neglects buoyancy, one must ensure that the hydrostatic component described in this section is included. The total load on the floating platform from linear hydrostatics, $F_{i}^{\text {Hydrostatic }}$, is
+
+
+\begin{equation*}
+F_{i}^{\text {Hydrostatic }}(q)=\rho g V_{0} \delta_{i 3}-C_{i j}^{\text {Hydrostatic }} q_{j}, \tag{4-1}
+\end{equation*}
+
+
+where $\rho$ is the water density, $g$ is the gravitational acceleration constant, $V_{0}$ is the displaced volume of fluid when the platform is in its undisplaced position, $\delta_{i 3}$ is the ( $i, 3$ ) component of the Kronecker-Delta function (i.e. identity matrix), $C_{i j}^{H y d r o s t a t i c}$ is the $(i, j)$ component of the linear hydrostatic-restoring matrix from the effects of water-plane area at the center of buoyancy (COB), and $q_{j}$ is the $j^{\text {th }}$ platform DOF. (Without the subscript, $q$ represents the set of platform DOFs. $F_{i}^{\text {Hydrostatic }}$ depends on $q$ as indicated.) In Eq. (4-1), subscripts $i$ and $j$ range from 1 to 6; one for each platform DOF ( $1=$ surge, $2=$ sway, $3=$ heave, $4=$ roll, $5=$ pitch, $6=$ yaw $)$.
+
+Einstein notation is used here, in which it is implied that when the same subscript appears in multiple variables in a single term, there is a sum of all of the possible terms. The loads are positive in the direction of positive motion of DOF $i$. Equation (4-1) does not include the restoring effects of body weight (i.e. gravitational restoring). Instead, the gravitational restoring is assumed to be included within the structural dynamics models.
+
+The first of the terms on the right-hand side of Eq. (4-1) represents the buoyancy force from Archimedes' principle; that is, it is the force directed vertically upward and equal to the weight of the displaced fluid when the platform is in its undisplaced position. This term is nonzero only for the vertical heave-displacement DOF of the support platform (DOF $i=3$ ) because the COB lies on the centerline of the undeflected tower. The second of the terms on the right-hand side of Eq. (4-1) represents the change in the hydrostatic force and moment as the platform is displaced. The formulation for $C_{i j}^{\text {Hydrostatic }}$ in terms of a platform's water-plane shape, displaced volume, and COB location is given in (Jonkman 2007).
+
+The water density is chosen to be $1,025 \mathrm{~kg} / \mathrm{m}^{3}$. From the external geometry of the floating platform, then, $\rho g V_{0}$ and $C_{i j}^{\text {Hydrostatic }}$ were calculated to be:
+
+
+\begin{equation*}
+\rho g V_{0}=1.3989 \mathrm{e} 8 \mathrm{~N} \tag{4-2}
+\end{equation*}
+
+
+and
+
+\[
+C_{i j}^{\text {Hydrostatic }}=\left[\begin{array}{rrrrrr}
+0 & 0 & 0 & 0 & 0 & 0  \tag{4-3}\\
+0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 3.836 e 6 \mathrm{~N} / \mathrm{m} & 0 & 0 & 0 \\
+0 & 0 & 0 & -3.776 e 8 \mathrm{Nm} / \mathrm{rad} & 0 & 0 \\
+0 & 0 & 0 & 0 & -3.776 e 8 \mathrm{Nm} / \mathrm{rad} & 0 \\
+0 & 0 & 0 & 0 & 0 & 0
+\end{array}\right]
+\]
+
+\subsection*{4.3 Hydrodynamics}
+The hydrodynamic loads-those associated with excitation from incident waves, radiation of outgoing waves from platform motion, added mass effects, and viscous forces-depend on a variety of factors, all of which will be discussed next. In this section, we demonstrate several methods to implement the hydrodynamic forces. The choice of method will depend on the hydrodynamics capabilities of the modeling tool being used.
+
+The scope of this document is focused on wave forces associated with radiation damping, addedmass, wave-excitation loads, and loads arising from flow separation. Hence, the second-order Quadratic Transfer Functions (QTFs) will not be defined here, but these effects could be considered in models that are capable.
+
+\subsection*{4.3.1 Dimensionless Numbers for Flow/Structure Interaction}
+For a floating platform interacting with surface waves, different formulations for the hydrodynamic loads apply to separated and nonseparated flows. For cylinders, the proper\\
+formulation-and the hydrodynamic coefficients used within each formulation-depend, among other factors, on the Keulegan-Carpenter number, $K C$, and the oscillatory Reynolds number, $R e$, defined as (Gudmestad, et al 1998):
+
+
+\begin{equation*}
+K C=\frac{u T}{D} \tag{4-4}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+R e=\frac{u D}{v} \tag{4-5}
+\end{equation*}
+
+
+where $D$ is the cylinder diameter, $v$ is the kinematic viscosity of the fluid, $T$ is the wave period, and $u$ is the amplitude of the fluid velocity normal to the cylinder.
+
+The diameter to wavelength ratio, $D / \lambda$, is also an important factor that determines the proper formulation. For linear regular (i.e. single period) waves, the wavelength and (depth-dependent) wave velocity amplitude are related to the wave period and the wave height (i.e. twice the wave amplitude), $H$, by (Gudmestad, et al 1998):
+
+
+\begin{equation*}
+u=\frac{\pi H}{T} \frac{\cosh [k(Z+h)]}{\sinh (k h)} \tag{4-6}
+\end{equation*}
+
+
+and
+
+
+\begin{equation*}
+\lambda=\frac{2 \pi}{k} \tag{4-7}
+\end{equation*}
+
+
+where $Z$ is the local depth (negative in value), $h$ is the water depth (positive in value), and $k$ is the wave number, which itself, is related to the wave period through the implicit dispersion relationship (Gudmestad, et al 1998):
+
+
+\begin{equation*}
+k \tanh (k h)=\frac{4 \pi^{2}}{g T^{2}} \tag{4-8}
+\end{equation*}
+
+
+The water depth is taken to be 200 m . From the external geometry of the floating platform and the periodic sea states defined in Table 4-2 (from $1=$ mild to $8=$ extreme sea state), the Keulegan-Carpenter number and oscillatory Reynolds number are calculated. These values are presented as a function of depth ( $Z$ ) along the semisubmersible for both the main turbine support column and the offset columns in Figure 4-1.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4- $\square$ : Periodic Sea State Definitions}
+\begin{tabular}{c|c|c}
+\hline
+Sea State & $\mathbf{T}(\mathbf{s})$ & $\mathbf{H}(\mathbf{m})$ \\
+\hline
+1 & 2.0 & 0.09 \\
+\hline
+2 & 4.8 & 0.67 \\
+\hline
+3 & 6.5 & 1.40 \\
+\hline
+4 & 8.1 & 2.44 \\
+\hline
+5 & 9.7 & 3.66 \\
+\hline
+6 & 11.3 & 5.49 \\
+\hline
+7 & 13.6 & 9.14 \\
+\hline
+8 & 17.0 & 15.24 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The upper and lower plots in Figure 4-1 show that, for the OC4-DeepCwind semisubmersible, the $K C$ and oscillatory Re numbers grow with increasing severity in the wave conditions and decrease with depth (due to a decrease in the fluid velocity) for a constant-diameter section. The jump in values in the offset column plots occur at the point where the column diameter changes from that of the base column to the upper column. For the pontoons, the cylinder axis might not lie in the same plane as the two-dimensional flow; therefore, a range of values is possible based on the alignment of the flow direction with the cylinder axis.
+
+Flow separation becomes important when the $K C$ number exceeds 2 . For values lower than 2, potential-flow theory applies. Consequently, potential-flow theory applies for all of the large components of the semisubmersible in all but the most extreme wave conditions (sea states $6-$ 8 ), where separation will occur along the main column and upper portions of the offset columns. For the pontoons and cross members, flow separation occurs in sea states $5-8$.
+
+Additionally, the diameter to wavelength ratio is calculated for the main and offset columns as well as the pontoons. This result is shown in Table 4-3. Table 4-3 shows that for the OC4DeepCwind semisubmersible, the diameter to wavelength ratio decreases with increasing severity of the wave conditions and is lowest for the smaller diameter members, such as the pontoons. Diffraction effects are important when this ratio exceeds 0.2 and are unimportant for smaller ratios. In Table 4-3, the cases where wave diffraction is important have been highlighted. These cases mainly include the lowest sea states, where the hydrodynamic loads are small anyway, but also include half of the sea state states for the large diameter base of the offset columns.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-20}
+\captionsetup{labelformat=empty}
+\caption{Figure 4- $\square$ : Dimensionless parameters for the OC4 DeepCwind semisubmersible}
+\end{center}
+\end{figure}
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4-: Ratio of Diameter/Wave Length}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|}
+\hline
+Sea State & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+Base Columns & 3.844 & 0.667 & 0.364 & 0.234 & 0.163 & 0.120 & 0.083 & 0.054 \\
+\hline
+Upper Columns & 1.922 & 0.334 & 0.182 & 0.117 & 0.082 & 0.060 & 0.042 & 0.027 \\
+\hline
+Main Columns & 1.041 & 0.181 & 0.099 & 0.063 & 0.044 & 0.033 & 0.023 & 0.015 \\
+\hline
+Pontoons & 0.256 & 0.044 & 0.024 & 0.016 & 0.011 & 0.008 & 0.006 & 0.004 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection*{4.3.2 Potential-Flow Theory}
+In view of the validity of potential-flow theory across many conditions, the linear potential-flow problem was solved using WAMIT (Lee and Newman 2006), and the output from this analysis was shared with the participants. WAMIT uses a three-dimensional numerical-panel method in the frequency domain to solve the linearized potential-flow hydrodynamic radiation and diffraction problems for the interaction of surface waves with offshore platforms of arbitrary geometry. The solution to the radiation problem, which considers the hydrodynamic loads on the platform associated with oscillation of the platform in its various modes of motion (which radiate outgoing waves), is given in terms of oscillation-frequency-dependent hydrodynamic addedmass and damping matrices, $A_{i j}$ and $B_{i j}$ respectively. The solution to the diffraction problem, which considers the hydrodynamic loads on the platform associated with excitation from incident waves, is given in terms of the wave-frequency and direction-dependent hydrodynamic waveexcitation vector, $X_{i}$. Whereas $A_{i j}$ and $B_{i j}$ are real-valued, $X_{i}$ is complex-valued, with the magnitude determining the load normalized per unit wave amplitude and the phase determining the lag between the wave elevation and load. The subscripts here are consistent with those of $C_{i j}^{\text {Hydrostatic }}$ discussed earlier and, as before, the loads are positive in the direction of positive motion. More information on potential-flow theory as it relates to floating platforms can be found in (Jonkman 2007).
+
+In WAMIT, the OC4-DeepCwind semisubmersible was modeled with one geometric plane of symmetry using a high-order representation of the geometry from a MultiSurf surface file. In the high-order representation of a WAMIT geometric description, the velocity potential on the body is represented by B-splines in a continuous manner. The model employed an average panel size of 2 m . To further improve the accuracy of the WAMIT results, options were selected to integrate the logarithmic singularity analytically, solve the linear system of equations using a direct solver, and remove the effects of irregular frequencies by manually paneling the free surface. These settings were beneficial because of the requirement of high-frequency output for time-domain analysis. The semisubmersible was analyzed in its undisplaced position (consistent with linear theory) and with finite water depth ( 200 m ).
+
+The magnitude and phase of the hydrodynamic wave-excitation vector from the linear diffraction problem are shown as a function of wave frequency in Figure 4-2 for incident waves propagating along the positive $X$-axis. For these waves, the loads in the direction of the sway (Mode 2), roll (Mode 4), and yaw (Mode 6) DOFs are zero because the wave forces lie within the $X Z$ platform plane.
+
+The hydrodynamic added mass and damping matrices for the six DOFs are shown as a function of oscillation frequency in Figure 4-3. Only the upper triangular matrix elements are shown because the hydrodynamic added-mass and damping matrices are symmetric in the absence of forward motion. Also, because of the semisubmersible's symmetries, the surge-surge elements of the frequency-dependent added-mass and damping matrices, $A_{11}$ and $B_{11}$, are identical to the sway-sway elements, $A_{22}$ and $B_{22}$. Likewise, the roll-roll elements, $A_{44}$ and $B_{44}$, are identical to the pitch-pitch elements, $A_{55}$ and $B_{55}$. This behavior exists because the OC4-DeepCwind semisubmersible has the same response at $0^{\circ}, 120^{\circ}$, and $240^{\circ}$ wave headings, (see Figure 4-4) which means that the $X$ and $Y$ responses must also be the same. Other matrix elements not shown are zero-valued. The zero and infinite-frequency limits of all elements of the damping\\
+matrix are zero, as required by potential theory, and peak at intermediate frequencies. The infinite-frequency added-mass matrix, $A_{\infty}$, is defined as:
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-22}
+\captionsetup{labelformat=empty}
+\caption{Figure 4- $\square$ : Hydrodynamic wave excitation per unit amplitude for the OC 4 semisubmersible for \$0\^{}\{\textbackslash circ}\$ wave heading\}\end{center}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-23}
+\captionsetup{labelformat=empty}
+\caption{Figure 4- $\square$ : Hydrodynamic added mass and damping for the OC4-DeepCwind semisubmersible}
+\end{center}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-24}
+\captionsetup{labelformat=empty}
+\caption{Figure 4-: Simplified plan footprint of the OC4 semisubmersible}
+\end{center}
+\end{figure}
+
+The linear memory effect is captured within time-domain hydrodynamics models through the time-convolution of the radiation impulse-response functions (i.e. the wave-radiation-retardation kernel), $K_{i j}$, with the platform velocities. The memory effect captures the hydrodynamic load on the platform persisting from the outgoing free-surface waves (which induce a pressure field within the fluid domain) radiated away by platform motion. The radiation impulse-response functions can be found from the cosine transform of the frequency-dependent hydrodynamic damping matrix. The results of this computation, as performed within WAMIT's frequency-totime (F2T) conversion utility, are shown in Figure 4-5. As before, only the upper triangular matrix elements of the symmetric $K_{i j}$ matrix are shown, and because of the semisubmersible's symmetry, the surge-surge elements, $K_{11}$, are identical to the sway-sway elements, $K_{22}$, and the roll-roll elements, $K_{44}$, are identical to the pitch-pitch elements, $K_{55}$. Most of the response and linear radiation damping decays to zero after about 40 seconds, even for the force-translation modes that may not be negligible. For more information on radiation theory, see (Jonkman 2007).
+
+The second-order potential-flow solution, which includes mean-drift, slow-drift, and sumfrequency excitation, and higher-order solutions, were not solved.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-25}
+\captionsetup{labelformat=empty}
+\caption{Figure 4-: Radiation impulse-response functions for the OC4-DeepCwind semisubmersible}
+\end{center}
+\end{figure}
+
+\subsection*{4.3.3 Morison's Equation}
+In severe sea conditions, the hydrodynamic loads from linear potential-flow theory must be augmented with the loads brought about by flow separation. Moreover, many wind turbine dynamics codes cannot model hydrodynamics per linear potential-flow theory and use only a Morison-based approach for all sea conditions. To address these situations, a simplified hydrodynamics model using Morison's formulation is presented next.
+
+The popular hydrodynamic formulation used in the analysis of fixed-bottom support structures for offshore wind turbines, Morison's formulation, is applicable for calculating the hydrodynamic loads on cylindrical structures when (1) the effects of diffraction can be simplified with the long wavelength approximation, (2) radiation damping is negligible, and (3) flow separation may occur. The relative form of Morison's equation accounts for wave loading from incident-wave-induced excitation, radiation-induced added mass, and flow-separation-induced viscous drag. In the next two sections we review the representation of Morison's equation in flow transverse to the structure and for a heave plate.
+
+\subsection*{4.3.3.1 Transverse Flow}
+For a cylinder in steady, transverse flow, the wave forces per unit length on the cylinder with velocity $\dot{q}$ can be expressed as:
+
+
+\begin{equation*}
+F=\frac{1}{2} C_{d} \rho D(u-\dot{q})|u-\dot{q}|+\left(1+C_{a}\right) \rho \frac{\pi D^{2}}{4} \dot{u}-C_{a} \rho \frac{\pi D^{2}}{4} \ddot{q} \tag{4-9}
+\end{equation*}
+
+
+where $\rho$ is the fluid density, $D$ is the diameter of the cylinder, $C_{d}$ is the drag coefficient, and $C_{a}$ is the added mass coefficient. Equation (4-9) is comprised of a quadratic drag term, the fluid-inertia excitation force, and the added-mass term. In addition, some Morison-based software programs will account for the dynamic pressure caused by the varying water elevation.
+
+From the discussion in Section 4.3.1, Morison's equation is a reasonable approximation for the OC4-DeepCwind semisubmersible in most wave conditions because (1) diffraction effects can be approximated by long wavelength theory in moderate to severe sea states, (2) radiation damping in most modes is small, and (3) flow separation will occur in severe sea states along the upper column regions of the semisubmersible. In the next sections, we demonstrate the methodology to obtain the drag coefficient $C_{d}$ and added-mass coefficient $C_{a}$ in Equation (4-9).
+
+\section*{Added Mass}
+The added-mass coefficient $C_{a}$ to be used in Equation (4-9) was selected such that $C_{a} \rho V$ equaled the zero-frequency limit of $A_{11}$ in the surge direction from the potential-flow solution (Figure 4-3). This equivalency was based on the assumption that $C_{a}$ is independent of water depth and the motion is of low frequency. By this equivalency, an initial estimate for the added mass coefficient for each member of the DeepCwind semisubmersible was 0.63 . This value should be used for all members in all platform degrees of freedom, with the exception of heave, which will be addressed below.
+
+To verify the cross-flow added mass coefficient $C_{a}=0.63$, three models were assembled in OrcaFlex (a commercial modeling tool for offshore structures) using the platform geometric properties outlined in Table 3-1 through Table 3-3, each with different representations of the added mass:
+
+\begin{itemize}
+  \item Model 1: models the added mass force contribution using Morison's equation
+  \item Model 2: includes only the WAMIT added mass coefficients
+  \item Model 3: no added mass is modeled
+\end{itemize}
+
+Model 3 was constructed purely for curiosity measures to quantify the significance of added mass on the system. The comparison was performed in OrcaFlex because this software allows for input of the WAMIT solution and provides an opportunity to attach Morison added-mass elements discretely along the various column members and cross braces, thus allowing each discrete component to be modeled with unique hydrodynamic properties. Each model was prescribed an impulse force to compel the platform to freely oscillate. By comparing the motion of Model 1 with Model 2, it was decided that $C_{a}=0.63$ is a satisfactory coefficient to use when modeling the cross-flow column added mass using Morison's equation.
+
+\section*{Viscous Drag}
+With the added mass coefficient, $C_{a}$, selected, we can now focus on determining the drag coefficient $C_{d}$ for Equation (4-9). For a cylinder in steady, transverse flow, the drag coefficient is determined based on the Reynold's number using the relationship provided in Figure 4-6 (Catalano, et al 2003). In this figure, the Re values for each of the semisubmersible's members in various sea states are plotted using markers. As shown, the drag force can vary greatly across the flow regimes the system is likely to encounter, and therefore an average $C_{d}$ value is calculated for each member, as outlined in Appendix I and summarized in Table 4-4. Note that these values are derived for the full-scale system and associated $R e$ values. A different set of $C_{d}$ values would be chosen to match the drag characteristics of the DeepCwind tank tests, which were performed at model scale and therefore encompassed very different Re values. The KC number was not considered in this calculation.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-27}
+\captionsetup{labelformat=empty}
+\caption{Figure 4-: Distribution of the drag coefficient as a function of the Re number}
+\end{center}
+\end{figure}
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4- 1 : Mean \$\textbackslash boldsymbol\{C}\_\{\textbackslash boldsymbol\{d\}\}\$ Values Across All Sea States for the Full-Scale OC4 Semisubmersible\}\\
+\begin{tabular}{c|cccc}
+\hline
+Column & $\mathrm{D}=1.6 \mathrm{~m}$ & $\mathrm{D}=6.5 \mathrm{~m}$ & $\mathrm{D}=12 \mathrm{~m}$ & $\mathrm{D}=24 \mathrm{~m}$ \\
+\hline
+$C_{d}$ & 0.63 & 0.56 & 0.61 & 0.68 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection*{4.3.3.2 Heave Plate}
+Unlike a cylinder in cross-flow, the force on a heave plate does not scale proportionally to the displaced fluid (because the heave plate displaces little volume). The three base columns are\\
+considered as heave plates. The hydrodynamic heave force for a heave plate is formulated using this modified Morison's equation (to include dynamic pressure) as given below:
+
+
+\begin{equation*}
+F_{z}=\frac{1}{2} \rho C_{d z} A_{C}\left|w-\dot{q}_{3}\right|\left(w-\dot{q}_{3}\right)+\rho C_{a z} V_{R}\left(\dot{w}-\ddot{q}_{3}\right)+\frac{\pi}{4} D_{h}^{2} p_{b}-\frac{\pi}{4}\left(D_{h}^{2}-D_{c}^{2}\right) p_{t} \tag{4-10}
+\end{equation*}
+
+
+where $C_{d z}$ is the drag coefficient in the heave direction, $A_{C}$ is the cross-sectional area of the heave-plate in the Z-direction, $w$ is the vertical wave particle velocity, $\dot{q}_{3}$ is the heave velocity of the heave-plate, $C_{a z}$ is the added mass coefficient in the heave direction, $V_{R}$ is the reference volume, $\dot{w}$ is the vertical wave particle acceleration, $\ddot{q}_{3}$ is the heave acceleration of the heaveplate, $D_{h}$ is the diameter of the heave-plate, $D_{c}$ is the diameter of the upper column (which is placed on top of the heave-plate), and $p_{b}$ and $p_{t}$ are the dynamic pressure acting at the bottom and top faces of the heave-plate.
+
+In equation (4-10), the first term corresponds to the drag force in the heave direction, the second term corresponds to the combined fluid acceleration (scattering) and added mass force, and the last two terms correspond to the Froude-Krylov force expressed in terms of dynamic pressure. Please note that the viscous drag, fluid-acceleration, and added mass terms are shown for an entire heave-plate collectively, but could also be expressed with separate forces on the bottom and top faces.
+
+\section*{Added Mass}
+A separate added mass coefficient for the heave direction must be used to properly model the column-base added mass. The following relationship can be used to find the added mass coefficient, $C_{a z}$, in the heave direction:
+
+
+\begin{equation*}
+C_{a z}=\frac{A_{33}(0)}{\rho V_{R}} \tag{4-11}
+\end{equation*}
+
+
+where $A_{33}(0)$ is the zero-frequency limit added mass in the heave direction obtained from WAMIT (which can be found in Figure 4-3). Equation (4-11) is valid for the entire structure. To consider only one of the three columns, the value for $A_{33}(0)$ would need to be divided by three, and the reference volume would only be for that one column rather than the entire structure. This assumes that the contribution of the cross braces and main column to the heave added mass is negligible. One can use any appropriate combination of $C_{a z}$ and $V_{R}$ that produces the correct added mass.
+
+For example, if $C_{a z}$ is chosen as 1.0 , then for one column: $V_{R}=\frac{A_{33}(0) / 3}{\rho}=4.88 \mathrm{E}+3 \mathrm{~m}^{3}$. Similarly, if $V_{R}$ is chosen as $V_{R}=\frac{4}{3} \pi r^{3}$, where $r$ is the heave plate radius, then $C_{a z}=\frac{A_{33}(0) / 3}{\frac{4}{3} \pi \rho r^{3}}=$ 0.67 for one column.
+
+\section*{Viscous Drag}
+As was true for the added-mass coefficient, the heave plates require a separate drag coefficient for the heave direction. Assuming the heave plate emulates a flat plate with flow normal to the face, a value of $C_{d z}=4.8$ is selected. This value was found by matching a coupled
+
+FAST+OrcaFlex simulation with DeepCwind tank-test data in the heave direction. In this situation-due to sharp corners-the drag coefficient is no longer strongly dependent on Re number and will be the same for a full-scale or model-scale system, which allows us to derive the value for our full-scale system through comparison to the tank-test data.
+
+\subsection*{4.3.4 Quadratic Drag for Other Models}
+For codes that model potential flow without Morison elements, extra damping is needed to accurately represent the damping in a real system. To determine the amount of additional damping required, free-decay simulations of the semisubmersible using linear potential-flow theory were executed then compared to simulations using a combination of potential-flow theory and the viscous term in Morison's equation. Each model was constructed in FAST and, as needed, coupled to OrcaFlex (Jonkman and Buhl 2005). For the models not representing viscous elements discretely, i.e. those omitting the viscous component in Equation (4-9), additional quadratic drag was added to the model on top of the potential-flow contribution. This drag is implemented according to the following equation:
+
+
+\begin{equation*}
+F_{i}^{\text {Additional Drag }}(\dot{q})=-B_{i j}^{\text {quad }}\left|\dot{q}_{j}\right| \dot{q}_{j}, \tag{4-12}
+\end{equation*}
+
+
+where $B_{i j}^{\text {quad }}$ is the $(i, j)$ component of the additional quadratic drag matrix, and $\dot{q}_{j}$ is the first time derivative of the $j^{\text {th }}$ platform DOF.
+
+The quantities labeled as $B_{i i}^{q u a d}$ in Equation (4-12) represent the required quadratic viscous drag coefficient needed to match a simulation using Equation (4-12) against a simulation using discrete Morison viscous drag elements. The off-diagonal elements of matrix $B_{i j}^{q u a d}$ are neglected.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4-: Quadratic Drag Coefficients for the FAST Model}
+\begin{tabular}{c|cccccc}
+\hline
+ & \begin{tabular}{c}
+Surge \\
+$\mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\end{tabular} & \begin{tabular}{c}
+Sway \\
+$\mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\end{tabular} & \begin{tabular}{c}
+Heave \\
+$\mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\end{tabular} & \begin{tabular}{c}
+Roll \\
+$\mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\end{tabular} & \begin{tabular}{c}
+Pitch \\
+$\mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\end{tabular} & \begin{tabular}{c}
+Yaw \\
+$\mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\end{tabular} \\
+\hline
+$B_{i i}^{\text {quad }} *$ & $3.95 \mathrm{E}+5$ & $3.95 \mathrm{E}+5$ & $3.88 \mathrm{E}+6$ & $3.70 \mathrm{E}+10$ & $3.70 \mathrm{E}+10$ & $4.08 \mathrm{E}+9$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection*{4.4 Summary}
+Table 4-6 summarizes the hydrodynamic properties (except the linear potential-flow solution) that were discussed in this section.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 4-: Floating Platform Hydrodynamic Properties}
+\begin{tabular}{|l|l|}
+\hline
+Water density ( $\rho$ ) & $1025 \mathrm{~kg} / \mathrm{m}^{3}$ \\
+\hline
+Water depth ( $h$ ) & 200 m \\
+\hline
+Displaced water in undisplaced position ( $V_{0}$ ) & $13917 \mathrm{~m}^{3}$ \\
+\hline
+Center of buoyancy below SWL & 13.15 m \\
+\hline
+Buoyancy force in undisplaced position ( $\rho g V_{0}$ ) & $1.3989 \mathrm{E}+8 \mathrm{~N}$ \\
+\hline
+Hydrostatic restoring in heave ( $C_{33}^{\text {Hydrostatic }}$ ) & $3.836 \mathrm{E}+06 \mathrm{~N} / \mathrm{m}$ \\
+\hline
+Hydrostatic restoring in roll ( $C_{44}^{\text {Hydrostatic }}$ ) & $-3.776 \mathrm{E}+08 \mathrm{~N}-\mathrm{m} / \mathrm{rad}$ \\
+\hline
+Hydrostatic restoring in pitch ( $C_{55}^{\text {Hydrostatic }}$ ) & $-3.776 \mathrm{E}+08 \mathrm{~N}-\mathrm{m} / \mathrm{rad}$ \\
+\hline
+Added-mass coefficient ( $C_{a}$ ) for all members & 0.63 \\
+\hline
+Added-mass coefficient ( $C_{a z}$ ) for base column in zdirection & 1.0 \\
+\hline
+Drag coefficient ( $C_{d}$ ) for main column & 0.56 \\
+\hline
+Drag coefficient ( $C_{d}$ ) for upper columns & 0.61 \\
+\hline
+Drag coefficient ( $C_{d}$ ) for base columns & 0.68 \\
+\hline
+Drag coefficient ( $C_{d}$ ) for pontoons and cross members & 0.63 \\
+\hline
+Drag coefficient ( $C_{d z}$ ) for base columns in z-direction & 4.8 \\
+\hline
+Additional quadratic drag in surge ( $B_{11}^{q u a d}$ ) & $3.95 \mathrm{E}+5 \mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\hline
+Additional quadratic drag in sway ( $B_{22}^{q u a d}$ ) & $3.95 \mathrm{E}+5 \mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\hline
+Additional quadratic drag in heave ( $B_{33}^{q u a d}$ ) & $3.88 \mathrm{E}+6 \mathrm{Ns}^{2} / \mathrm{m}^{2}$ \\
+\hline
+Additional quadratic drag in roll ( $B_{44}^{q u a d}$ ) & $3.70 \mathrm{E}+10 \mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\hline
+Additional quadratic drag in pitch ( $B_{55}^{q u a d}$ ) & $3.70 \mathrm{E}+10 \mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\hline
+Additional quadratic drag in yaw ( $B_{66}^{q u a d}$ ) & $4.08 \mathrm{E}+9 \mathrm{Nms}^{2} / \mathrm{rad}^{2}$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\section*{5 Mooring System Properties}
+\subsection*{5.1 Overview}
+To secure the platform, the OC4-DeepCwind semisubmersible is moored with three catenary lines spread symmetrically about the platform $Z$-axis. The mooring layout in the basin is shown in Figure 5-1. The mooring line properties are listed in Table 5-1.
+
+The fairleads (body-fixed locations where the mooring lines attach to the platform) are located at the top of the base columns at a depth of 14.0 m below the SWL and at a radius of 40.87 m from the platform centerline. The anchors (fixed to the inertia frame) are located at a water depth of 200 m below the SWL and at a radius of 837.6 m from the platform centerline. One of the lines is directed along the negative $X$-axis (in the $X Z$-plane). The two remaining lines are distributed uniformly around the platform, such that each line, fairlead and anchor, is $120^{\circ}$ apart when looking from above, as shown in Figure 5-1. These properties are relative to the undisplaced position of the platform. Each of the three lines has an unstretched length of 835.5 m , a diameter of 0.0766 m , an equivalent mass per unit length of $113.35 \mathrm{~kg} / \mathrm{m}$, an equivalent apparent mass in fluid per unit length of $108.63 \mathrm{~kg} / \mathrm{m}$, and an equivalent extensional stiffness of 753.6 MN . Drag and added mass of the mooring lines due both to hydrodynamic loading and seabed interaction will be modeled using the coefficients provided in Table 5-1, which summarizes all of the mooring properties. In addition, the structural damping of the mooring line is set to $2 \%$ stiffness proportional damping.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 5-1: Mooring System Properties}
+\begin{tabular}{|l|l|}
+\hline
+Number of Mooring Lines & 3 \\
+\hline
+Angle Between Adjacent Lines & $120^{\circ}$ \\
+\hline
+Depth to Anchors Below SWL & 200 m \\
+\hline
+Depth to Fairleads Below SWL & 14 m \\
+\hline
+Radius to Anchors from Platform Centerline & 837.6 m \\
+\hline
+Radius to Fairleads from Platform Centerline & 40.868 m \\
+\hline
+Unstretched Mooring Line Length & 835.5 m \\
+\hline
+Mooring Line Diameter & 0.0766 m \\
+\hline
+Equivalent Mooring Line Mass Density & $113.35 \mathrm{~kg} / \mathrm{m}$ \\
+\hline
+Equivalent Mooring Line Mass in Water & $108.63 \mathrm{~kg} / \mathrm{m}$ \\
+\hline
+Equivalent Mooring Line Extensional Stiffness & 753.6 MN \\
+\hline
+Hydrodynamic Drag Coefficient for Mooring Lines & 1.1 \\
+\hline
+Hydrodynamic Added-Mass Coefficient for Mooring Lines & 1.0 \\
+\hline
+Seabed Drag Coefficient For Mooring Lines & 1.0 \\
+\hline
+Structural Damping of Mooring Lines & 2.0\% \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+For the codes that cannot model individual mooring lines directly, three simplified models are presented in the following sections. The first is a linearized model of the complete mooring system. The second is a nonlinear model of the complete mooring system. The third is a nonlinear model of an individual mooring line.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-32}
+\captionsetup{labelformat=empty}
+\caption{Figure 5-1: Mooring line arrangement}
+\end{center}
+\end{figure}
+
+\subsection*{5.2 Linearized Mooring Model}
+If the mooring system compliance were inherently linear and mooring inertia and damping were ignored, as assumed in the first simplified model, the total load on the support platform from the contribution of all mooring lines, $F_{i}^{\text {Lines }}$, would be
+
+
+\begin{equation*}
+F_{i}^{\text {Lines }}(q)=F_{i}^{\text {Lines, } O}-C_{i j}^{\text {Lines }} q_{j}, \tag{5-13}
+\end{equation*}
+
+
+where $F_{i}^{\text {Lines, } 0}$ is the $i^{\text {th }}$ component of the total mooring system load acting on the support platform in its undisplaced position, $C_{i j}^{\text {Lines }}$ is the ( $i, j$ ) component of the linearized restoring matrix from all mooring lines, and $q_{j}$ is the $j^{\text {th }}$ platform DOF. (Without the subscript, $q$ represents the set of platform DOFs. $F_{i}^{\text {Lines }}$ depends on $q$ as indicated.) For catenary mooring lines, $F_{i}^{\text {Lines, } 0}$ represents the pre-tension at the fairleads from the weight of the mooring lines not resting on the seafloor in water. $C_{i j}^{\text {Lines }}$ is the combined result of the elastic stiffness of the mooring lines and the effective geometric stiffness brought about by the weight of the lines in water, depending on the layout of the mooring system. The loads are positive in the direction of positive motion of DOF $i$.
+
+For the mooring system considered here, $F_{i}^{\text {Lines, } 0}$ and $C_{i j}^{\text {Lines }}$ were calculated by performing a linearization analysis in FAST (Jonkman and Buhl 2005) about the undisplaced position of the platform (i.e. about the linearization point where all DOF displacements are zero-valued). (FAST includes a mooring system model [Jonkman 2007] that was needed to make these calculations.) The linearization analysis involves independently perturbing the platform DOFs and measuring the resulting variations in mooring loads. Within FAST, the partial derivatives are computed using the central-difference-perturbation numerical technique. The results are as follows:
+
+\[
+F_{i}^{\text {Lines, } 0}=\left\{\begin{array}{r}
+0  \tag{5-14}\\
+0 \\
+-1,839,000 \mathrm{~N} \\
+0 \\
+0 \\
+0
+\end{array}\right\}
+\]
+
+and
+
+\[
+C_{i j}^{\text {Lines }}=\left[\begin{array}{rrrrrr}
+7.08 \mathrm{e} 4 \mathrm{~N} / \mathrm{m} & 0 & 0 & 0 & -1.08 \mathrm{e} 5 \mathrm{~N} / \mathrm{rad} & 0  \tag{5-15}\\
+0 & 7.08 \mathrm{e} 4 \mathrm{~N} / \mathrm{m} & 0 & 1.08 \mathrm{e} 5 \mathrm{~N} / \mathrm{rad} & 0 & 0 \\
+0 & 0 & 1.91 \mathrm{e} 4 \mathrm{~N} / \mathrm{m} & 0 & 0 & 0 \\
+0 & 1.07 \mathrm{e} 5 \mathrm{Nm} / \mathrm{m} & 0 & 8.73 \mathrm{e} 7 \mathrm{Nm} / \mathrm{rad} & 0 & 0 \\
+-1.07 \mathrm{e} 5 \mathrm{Nm} / \mathrm{m} & 0 & 0 & 0 & 8.73 \mathrm{e} 7 \mathrm{Nm} / \mathrm{rad} & 0 \\
+0 & 0 & 0 & 0 & 0 & 1.17 \mathrm{e} 8 \mathrm{Nm} / \mathrm{rad}
+\end{array}\right] \cdot
+\]
+
+\subsection*{5.3 Nonlinear Mooring Model}
+The linear model is only valid for small displacements about the linearization point. For larger displacements, it is important to capture the nonlinear relationships between load and displacement, as provided in the second simplified model. In general, all six components of $F^{\text {Lines }}$ depend nonlinearly on all six displacements of $q$. (Without the subscript, $F^{\text {Lines }}$ represents the set of mooring-system loads that include three forces and three moments.) For the mooring system considered here, these load-displacement relationships were found numerically using FAST by considering discrete combinations of the displacements. The surge and sway displacements ( $q_{1}$ and $q_{2}$ ) were varied from -32 to 32 m in steps of 8 m . The heave displacement $\left(q_{3}\right)$ was varied from -9 to 9 m in steps of 3 m . The roll and pitch displacements ( $q_{4}$ and $q_{5}$ ) were varied from $-13^{\circ}$ to $13^{\circ}$ in steps of $3.25^{\circ}$. The yaw displacement ( $q_{6}$ ) was varied from $-27^{\circ}$ to $27^{\circ}$ in steps of $6.75^{\circ}$. All six components of $F^{\text {Lines }}$ were calculated for every combination of these displacements, for a total of $(9 \times 9 \times 7 \times 9 \times 9 \times 9=) 413,343$ discrete combinations. The upper and lower bounds in these variations were determined by examining the extreme responses of the DeepCwind semisubmersible system under wind and wave excitation estimated prior to the tank tests in (Robertson and Jonkman 2011). The OC4 DeepCwind semisubmersible model is slightly different from the model in this analysis, but the dynamics should largely be the same. The step sizes were chosen to produce reasonable resolution in the nonlinear response at a minimal computational cost. All of the data-that is, all six components of $F^{\text {Lines }}$ dependent on all six displacements of $q$-were written to a text file: "MooringSystemFD.txt."
+
+Figure 5-2 shows the load-displacement relationships for the DeepCwind semisubmersible mooring system when each platform DOF is varied independently with all other displacements having a zero value (i.e. Figure 5-2 presents a sample of one-dimensional [1D] loaddisplacement relationships). The relationships include some interesting asymmetries that result from the nonlinear behavior of the three-point mooring system. Whereas the loads are either symmetric or antisymmetric about zero for the sway $\left(q_{2}\right)$ and roll $\left(q_{4}\right)$ displacements, the loads are asymmetric about zero for the surge $\left(q_{1}\right)$ and pitch $\left(q_{5}\right)$ displacements. For the surge and pitch displacements, the mooring system stiffens up-and the surge forces, heave forces, and pitching moments increase nonlinearly-when the fairleads translate along the $X$-axis. This asymmetry also induces surge forces and pitching moments when the fairleads translate along the $Y$-axis caused by sway and roll displacements. Also, the heave forces change with all displacements because these displacements cause more line to lift off of-or allow more line to settle on-the seabed. The slopes of these load-displacement relationships about zerodisplacement are consistent with the elements of the linearized restoring matrix, $C_{i j}^{\text {Lines }}$, presented above.
+
+Figure 5-3 shows the nonlinear relationships for the surge forces and pitching moments associated with surge and pitch displacements and the sway forces and roll moments associated with sway and roll displacements with all other displacements having a zero value (i.e. Figure 5-2 presents a sample of two-dimensional [2D] load-displacement relationships). The combinations of surge and pitch displacements and sway and roll displacements were plotted because those directions are coupled. As in Figure 5-2, Figure 5-3 also shows the asymmetry about zero-displacement between translations of the fairlead along the $X$ - and $Y$-axes (caused by surge and pitch displacements and sway and roll displacements, respectively). The data in Figure 5-3 are also consistent with the results of Figure 5-2, as some of the results of Figure 5-2 are slices through the data of Figure 5-3 when one of the displacements in Figure 5-3 has a zero value.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-35}
+\captionsetup{labelformat=empty}
+\caption{Figure 5-2: Load-displacement relationships for the OC3-Hywind mooring system in 1D}
+\end{center}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-36}
+\captionsetup{labelformat=empty}
+\caption{Figure 5-3: Load-displacement relationships for the OC4 DeepCwind semisubmersible mooring system in 2D.}
+\end{center}
+\end{figure}
+
+\subsection*{5.4 Nonlinear Mooring Model with One Line}
+The two simplified mooring system models presented previously only capture the total load from the complete mooring system acting on the support platform; no information is given regarding the reactions within each individual mooring line. The third simplified mooring system model addresses this limitation by giving the load-displacement relationship of an individual mooring line. The model is presented in the output format of the MIMOSA mooring analysis software (Det Norske Veritas), which gives the qausi-static reactions of an individual mooring line as a function of the horizontal distance between the fairlead and anchor (see Figure 5-4). The vertical distance between the fairlead and anchor is fixed at $(200 \mathrm{~m}-14 \mathrm{~m})=186 \mathrm{~m}$ in this model; 186 $m$ is equal to the vertical distance between the fairlead and anchor when the platform is undisplaced in pitch, roll, and heave. In the nomenclature of MIMOSA format, "DISTANCE" is the horizontal distance between the fairlead and anchor. "TENSION" is the total vector combination of the horizontal and vertical tensions in the mooring line at the fairlead. "H.TENSION" is the horizontal component of this fairlead tension. "SUSPL" is the distance along the line from the fairlead to the equivalent point on the unstretched mooring line where the\\
+point on the stretched mooring line first touches the seabed. "TEN.ANCH" is the total vector combination of the horizontal and vertical tensions in the mooring line at the anchor.
+
+For the OC4 DeepCwind semisubmersible mooring lines, this model was derived numerically using FAST by considering a range of discrete horizontal distances for one of the three identical mooring lines. That is, DISTANCE was varied from 649 m to 902.5 m in steps of 0.5 m . The upper and lower bounds were determined by choosing limits far beyond the likely distances that will be covered when the full system model is run in time-domain simulations. The step size was chosen so as to produce reasonable resolution in the nonlinear response at a minimal computational cost. All of the data-that is, TENSION, H.TENSION, SUSPL, and TEN.ANCH dependent on DISTANCE-were written to a text file: "MooringLineFD.txt."
+
+Figure 5-5 shows the data. When DISTANCE equals 649 m , H.TENSION equals zero, and the tension is only in the vertical direction. When DISTANCE is above 810 m , the SUSPL is constantly equal to 835.5 m , the unstretched length of the mooring line, which means that no portion of the mooring line is on the seabed. Below 810 m of DISTANCE, a portion of the mooring line rests on the seabed, such that SUSPL is less than the total unstretched length of the mooring line. TENSION is larger than H.TENSION because it includes a vertical component combined from the elastic stretching and the weight in water of the mooring line not resting on the seabed. For DISTANCE larger than 810 m , no portion of the mooring line rests on the seabed, such that SUSPL equals 835.5 m and the anchor tension includes a nonzero vertical component that causes TEN.ANCH to exceed the value of H.TENSION. All tensions rise dramatically as the mooring line gets more and more taut.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-37}
+\captionsetup{labelformat=empty}
+\caption{Figure 5-4: Mooring line in a local coordinate system}
+\end{center}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-38}
+\captionsetup{labelformat=empty}
+\caption{Figure 5-5: Load-displacement relationships for one mooring line}
+\end{center}
+\end{figure}
+
+\section*{6 Control System Properties}
+The NREL 5-MW wind turbine uses a conventional variable-speed, variable blade-pitch-tofeather control system (Jonkman, et al 2009). A consequence of conventional pitch-to-feather control of wind turbines, though, is that steady-state rotor thrust is reduced with increasing wind speed above rated. As pointed out by (Nielsen, et al 2006, p. 673), "this effect may introduce negative damping in the system that may lead to large resonant motions of [a] floating wind turbine." As the analyses (Jonkman 2009, Larsen and Hanson 2007, Nielsen et al 2006, and Skaare et al 2007) have demonstrated, it is important that the damping of the platform-pitch mode be positive and kept as large as possible.
+
+Modifications were made to the original control system for the NREL 5-MW turbine for the OC3-Hywind project to avoid the negative damping issue. These modifications included a reduction of gains in the blade-pitch-to-feather control system and a change in the generatortorque control strategy when operating at rated power (i.e., Region 3 control). For this first modification, the gains in the blade-pitch-to feather control system were reduced so that the blade-pitching control frequency was below that of the dominant frequencies of the system, the most pertinent being the platform-pitch natural frequency. The second modification was to change the control law in Region 3 from constant generator power to constant generator torque, which will reduce the rotor-speed excursions that are exaggerated by the reduction in gains in the blade-pitch controller.
+
+The platform-pitch natural frequency of the OC4-DeepCwind semisubmersible system ( 0.037 Hz ) is very similar to that of the OC3-Hywind spar ( 0.034 Hz ). Because the platform-pitch frequency is used to set the gains of the blade-pitch-to-feather control system, it was decided to re-use the control methodology developed for the OC3-Hywind spar for the semisubmersible, including the change in Region 3 from constant power to constant generator torque. This control methodology was incorporated into a control system dynamic link library (DLL), which is in the style of Garrad Hassan's $B L A D E D$ wind turbine software package (Bossanyi 2003). Table 6-1 summarizes the updated properties of the baseline control system discussed in this section.
+
+\begin{table}[h]
+\begin{center}
+\captionsetup{labelformat=empty}
+\caption{Table 6-1: Baseline Control System Property Modifications}
+\begin{tabular}{l|l}
+\hline
+Proportional Gain at Minimum Blade-Pitch Setting & 0.006275604 s \\
+\hline
+Integral Gain at Minimum Blade-Pitch Setting & 0.0008965149 \\
+\hline
+Constant (Rated) Generator Torque in Region 3 & $43,093.55 \mathrm{~N}-\mathrm{m}$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\section*{References}
+Abbott, M.B. and Price, W.A., 1993. Coastal, Estuarial and Harbour Engineers' Reference Book. Chapman \& Hall, London, UK.
+
+Bossanyi, E. A., GH Bladed Version 3.6 User Manual, 282/BR/010, Bristol, UK: Garrad Hassan and Partners Limited, December 2003.
+
+Catalano, P.; Wang, M.; Iaccarino, G.; Moin, P. 2003. "Numerical simulation of the flow around a circular cylinder at high Reynolds numbers." International Journal of Heat and Fluid Flow, 24, pp. 463-469.
+
+Det Norske Veritas. MIMOSA Mooring Analysis Software.\\
+Goupee, A.J.; Koo, B.J.; Lamrakos, K.F.; Kimball, R., "Offshore Wind Energy: Model Tests for Three Floating Wind Turbine Concepts," Proceedings of the Offshore Technical Conference, April 30 - May 3, 2012, Houston, TX.
+
+Gudmestad, O. T., et al, Basics of Offshore Petroleum Engineering and Development of Marine Facilities - With Emphasis on the Arctic Offshore, Stavanger, Moscow, St. Petersburg, Trondheim, December 1998.
+
+Jonkman, J. M. and Buhl Jr., M. L. FAST User's Guide, NREL/EL-500-38230 (previously NREL/EL-500-29798), Golden, CO: National Renewable Energy Laboratory, August 2005.
+
+Jonkman, J. M., Dynamics Modeling and Loads Analysis of an Offshore Floating Wind Turbine, Ph.D. Thesis, Department of Aerospace Engineering Sciences, University of Colorado, Boulder, CO, 2007; NREL/TP-500-41958, Golden, CO: National Renewable Energy Laboratory.
+
+Jonkman, J.; Butterfield, S.; Musial, W. and Scott, G., Definition of a 5-MW Reference Wind Turbine for Offshore System Development, NREL/TP-500-38060, Golden, CO: National Renewable Energy Laboratory, February 2009.
+
+Jonkman, J., Definition of the Floating System for Phase IV of OC3, NREL/TP-500-47535, Golden, CO: National Renewable Energy Laboratory, May 2010.
+
+Kooijman, H. J. T.; Lindenburg, C.; Winkelaar, D., and van der Hooft, E. L., "DOWEC 6 MW Pre-Design: Aero-elastic modeling of the DOWEC 6 MW pre-design in PHATAS," DOWEC Dutch Offshore Wind Energy Converter 1997-2003 Public Reports [CD-ROM], DOWEC 10046\_009, ECN-CX--01-135, Petten, the Netherlands: Energy Research Center of the Netherlands, September 2003.
+
+Larsen, T. J. and Hanson, T. D., "A Method to Avoid Negative Damped Low Frequent Tower Vibrations for a Floating, Pitch Controlled Wind Turbine," Journal of Physics: Conference Series, The Second Conference on The Science of Making Torque From Wind, Copenhagen, Denmark, 28-31 August 2007, [online journal], Vol. 75, 2007, 012073, URL: \href{http://www.iop.org/EJ/article/1742-6596/75/1/012073/jpconf7_75_012073.pdf?requestid=SpEuhRBu3BG0xV3r2wi7Kg}{http://www.iop.org/EJ/article/1742-6596/75/1/012073/jpconf7\_75\_012073.pdf?requestid=SpEuhRBu3BG0xV3r2wi7Kg}, [cited 28 August 2007].
+
+Lee, C. H. and Newman, J. N., WAMIT ${ }^{\circledR}$ User Manual, Versions 6.3, 6.3PC, 6.3S, 6.3S-PC, Chestnut Hill, MA: WAMIT, Inc., 2006.
+
+Nielsen, F. G.; Hanson, T. D. and Skaare, B., "Integrated Dynamic Analysis of Floating Offshore Wind Turbines," Proceedings of OMAE2006 $25{ }^{\text {th }}$ International Conference on Offshore Mechanics and Arctic Engineering, 4-9 June 2006, Hamburg, Germany [CD-ROM], Houston, TX: The American Society of Mechanical Engineers (ASME International) Ocean, Offshore and Arctic Engineering (OOAE) Division, June 2006, OMAE2006-92291.
+
+Robertson, A.N. and Jonkman, J., "Loads Analysis of Several Offshore Floating Wind Turbine Concepts," Proceedings of the $21{ }^{\text {st }}$ International Offshore and Polar Engineering Conference, June 2011.
+
+Skaare, B.; Hanson, T. D. and Nielsen, F. G., "Importance of Control Strategies on Fatigue Life of Floating Wind Turbines," Proceedings of OMAE2007 $26{ }^{\text {th }}$ International Conference on Offshore Mechanics and Arctic Engineering, 10-15 June 2007, San Diego, CA [CD-ROM], Houston, TX: The American Society of Mechanical Engineers (ASME International) Ocean, Offshore and Arctic Engineering (OOAE) Division, June 2007, OMAE2007-29277.
+
+\section*{Appendix I: Calculation of Average $C_{d}$ Value}
+Figure A1-1 shows the distribution of the drag coefficient as a function of the sea state at full scale. This figure gives the drag coefficient range for all column diameters being considered on the OC4-DeepCwind semisubmersible. To arrive at the Re number, an average of the wave particle velocity is calculated by integrating Eq. (4-6) along the submerged column depth:
+
+
+\begin{equation*}
+\bar{V}=\frac{1}{l_{\text {upper }}-l_{\text {lower }}} \int_{l_{\text {lower }}}^{l_{\text {upper }}} \frac{\pi H}{T} \frac{\cosh (k Z+k h)}{\sinh (k h)} d Z=\left.\frac{\pi H}{\left(l_{\text {upper }}-l_{\text {lower }}\right) T k} \frac{\sinh (k Z+k h)}{\sinh (k h)}\right|_{Z=l_{\text {lower }}} ^{Z=l_{\text {upper }}} \tag{A1-16}
+\end{equation*}
+
+
+where $l_{\text {upper }}$ and $l_{\text {lower }}$ define the upper and lower (respectively) limits of the column as measured below the still water line.
+
+The resulting value for $C_{d}$ is calculated by interpolating experimental data found in [Catalano, et al 2003]. When contrasted against experimental data, it becomes apparent the Re number for each column member spans the range $R e=10^{5}-10^{7}$. The bulk of the $C_{d}$ values within this range are between 0.3 and 1.2.
+
+To assist in the selection of a single drag coefficient value for a particular column, the values for $C_{d}$ are plotted as a function of depth in Figure AII-1. Each figure illustrates how the drag coefficient varies between sea-state 2 and sea-state 8 , as well as the in-between sea-states. The blue ticks in Figure AII-1 mark the $C_{d}$ values for the sea-states between 2 and 8. Sea-state 1 is not shown in these figure because their value for Re is low, hence skewing the results. From here, the depth-averaged drag coefficient can be formed.
+
+\begin{figure}[h]
+\begin{center}
+  \includegraphics[width=\textwidth]{2025_11_13_26a278e9fa46b0fdf869g-43}
+\captionsetup{labelformat=empty}
+\caption{Figure AI-1: Variation of the drag coefficient across all sea-states. The mean value for \$\textbackslash mathbf\{C}\_\{d\}\$ at incremental depths is also registered in the figures.\}\end{center}
+\end{figure}
+
+
+\end{document}

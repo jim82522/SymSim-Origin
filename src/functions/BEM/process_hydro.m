@@ -45,6 +45,9 @@ for i = 1:length(hydro.w)
     C_51_bem(i) = hydro.B(5,1,i);
     C_53_bem(i) = hydro.B(5,3,i);
     C_55_bem(i) = hydro.B(5,5,i);
+    % NOTE: In AQWA's excitation arrays (ex_re/ex_im), the second index is the wave
+    % heading beta. Below, index '2' selects the second heading in hydro.beta.
+    % This is currently hardcoded; consider parameterizing the heading selection.
     Fex_33_bem_real(i) = hydro.ex_re(3,2,i);
     Tex_55_bem_real(i) = hydro.ex_re(5,2,i);
     Fex_11_bem_real(i) = hydro.ex_re(1,2,i);

@@ -1,5 +1,12 @@
 function Fex_irreg = excitation_force_irregular_3DOF(t,w_wave,h_wave,w_spectrum,w_delta,w_BEM,phase,F11_vector_re,F11_vector_im,F33_vector_re,F33_vector_im,F55_vector_re,F55_vector_im)
 %% EXCITATION_FORCE_IRREGULAR_3DOF Calculates an irregular wave excitation force using BS spectrum
+% Sign/phase convention:
+% For each frequency ω_j, AQWA provides Fexc(ω_j) = Fre + i*Fim.
+% The synthesized irregular force uses per-frequency random phase φ_j and
+% amplitude A_j = sqrt(2 * S(ω_j) * Δω), giving:
+%   Re{ A_j * Fexc(ω_j) * e^(i*(ω_j*t + φ_j)) }
+% = A_j * [ Fre*cos(ω_j*t + φ_j) − Fim*sin(ω_j*t + φ_j) ].
+% Here the Bretschneider spectrum S(ω) correctly scales with Hs^2 (h_wave^2).
 % Calculate spectrum and phase
 Sw = (5/16)*(w_wave^4./w_spectrum.^5)*h_wave^2.*exp(-1.25*(w_wave^4./w_spectrum.^4));
 Aw = sqrt(2*Sw*w_delta);
