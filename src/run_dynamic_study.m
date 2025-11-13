@@ -6,7 +6,7 @@ defaultPTO = 'No PTO';
 defaultWaveType = 'No Wave';
 defaultWaveData = struct();
 defaultFexIrregFun = 0;
-expectedPTO = {'No PTO','TMD','TID'};
+expectedPTO = {'No PTO','TMD','TID','TMDx','TIDx'};
 expectedWaveType = {'No Wave','Regular','Irregular'};
 p = inputParser;
 p.StructExpand=0;
@@ -50,6 +50,22 @@ elseif contains(PTO,'TID')
         [t, x] = ode45(@(t,x) odefun_TID_reg(t,x,body,BEM,tmd,waveData),t,y0);
     elseif contains(waveType,'Irregular')
         [t, x] = ode45(@(t,x) odefun_TID_irreg(t,x,body,BEM,waveData,tmd,Fex_irreg_fun),t,y0);
+    end
+elseif contains(PTO,'TMDx')
+    if contains(waveType,'No Wave')
+        [t, x] = ode45(@(t,x) odefun_TMDx_noWave(t,x,body,BEM,tmd),t,y0);
+    elseif contains(waveType,'Regular')
+        [t, x] = ode45(@(t,x) odefun_TMDx_reg(t,x,body,BEM,tmd,waveData),t,y0);
+    elseif contains(waveType,'Irregular')
+        [t, x] = ode45(@(t,x) odefun_TMDx_irreg(t,x,body,BEM,waveData,tmd,Fex_irreg_fun),t,y0);
+    end
+elseif contains(PTO,'TIDx')
+    if contains(waveType,'No Wave')
+        [t, x] = ode45(@(t,x) odefun_TIDx_noWave(t,x,body,BEM,tmd),t,y0);
+    elseif contains(waveType,'Regular')
+        [t, x] = ode45(@(t,x) odefun_TIDx_reg(t,x,body,BEM,tmd,waveData),t,y0);
+    elseif contains(waveType,'Irregular')
+        [t, x] = ode45(@(t,x) odefun_TIDx_irreg(t,x,body,BEM,waveData,tmd,Fex_irreg_fun),t,y0);
     end
 end 
 end

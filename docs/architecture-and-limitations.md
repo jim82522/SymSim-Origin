@@ -62,6 +62,14 @@ This document summarizes known modeling/implementation limitations and outlines 
 - **Dynamics assembly (ODE matrices/vectors)**
   - `src/functions/dynamics/ode/calculate_left_hand_matrix_TMD.m`:
     - Symbolically generated mass/added-mass coupling matrix for the 6-state system `[x1, z1, θ1, L2, L3, L4]`. Includes `A11...A55`, `J1...J4`, masses, and geometry (`L_x, L_z`).
+    - Returns a 6×6 matrix for full 3-DOF coupled motion (surge-heave-pitch) with TMDs.
+    - Includes coupling between platform DOFs via full added mass matrix and geometric terms that account for platform rotation affecting TMD positions.
+  - `src/functions/dynamics/ode/calculate_left_hand_matrix_heave_TMD.m`:
+    - Simplified 1-DOF (heave-only) version for the 4-state system `[z1, L2, L3, L4]`.
+    - Returns a 4×4 matrix with only vertical motion (no surge/pitch coupling).
+    - Uses only `A33` (heave added mass); no geometric coupling or rotational inertia terms.
+    - Use case: faster frequency-domain analysis or when pitch coupling is negligible.
+  - **Comparison**: The full TMD version models coupled 3D motion with platform rotation effects, while the heave-only version is a simplified decoupled model for vertical motion analysis. Use the full version when pitch motion significantly affects TMD dynamics; use the heave-only version for faster computation when coupling can be neglected.
   - `src/functions/dynamics/ode/calculate_right_hand_vector_TMD.m`:
     - Symbolically generated right-hand side including internal TMD spring-damper terms and kinematic couplings (functions of `θ`, `θ̇`, `Lk`, `L̇k`).
   - Non-TMD variants exist (heave-only and no-TMD/TID versions) under the same directory.
